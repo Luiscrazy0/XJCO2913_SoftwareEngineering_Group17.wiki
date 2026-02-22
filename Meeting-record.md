@@ -52,6 +52,5 @@ Absentees:NONE
 ## Sprint 1
 
 | Date | Meeting | Present | Absent |
-|-----|--------|--------|-------|
-| 10/10 | Planning | A,B,C | D |
-| 10/17 | Review | A,B,C,D | - |
+
+| 2/20 | Planning | 刘睿希，梁加桐，康嘉文 |  |
