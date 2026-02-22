@@ -8,22 +8,22 @@ Chair (Scrum Master):刘睿希
 Note Taker:梁加桐
 Attendees:刘睿希，梁加桐，康嘉文
 Absentees:NONE
-## Meeting Goal
+### Meeting Goal
 - 分析作业要求
 - 提炼作业要义
 - 分配成员任务
 - 拟定沟通原则
 - 细化成员issue
-## Discussion Summary
+### Discussion Summary
 - 选择Node.js作为前端
 - 选择React作为后端
 - 选择 PostgreSQL 作为数据库
 - 客户端采用 Web 界面，尝试进行Docker封装
-## Decisions
+### Decisions
 1. Sprint 1 实现用户注册与登录
 2. 使用 feature branch 工作流
 3. 每周三进行状态会议
-## Task Allocation
+### Task Allocation
 | Task | Assignee | Related Issue |
 |-----|---------|--------------|
 | 前端网页设计 | 康嘉文 | ？ |
@@ -34,7 +34,7 @@ Absentees:NONE
 | wiki总编 | 刘睿希 | ？ |
 | 社会调研 | 刘睿希| ？ |
 
-## Risks / Issues
+### Risks / Issues
 - 团队对程序相关技术不熟悉
 - 团队对程序测试及自动化测试流程陌生
 - 团队对github 分支合并技术陌生
