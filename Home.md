@@ -20,3 +20,12 @@
 - Build and Run Guide
 - Testing Strategy
 - Sprints
+### Sprint 1 Planning Meeting
+
+Date:
+Time:
+Location / Online:
+Chair (Scrum Master):
+Note Taker:
+Attendees:
+Absentees:
