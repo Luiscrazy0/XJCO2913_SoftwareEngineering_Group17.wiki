@@ -1,8 +1,5 @@
 # Electric Scooter Hiring System
 
-下面按**课程评分逻辑**解释每个 Wiki 大类应写的内容、粒度与产出形式。目标是：可运行、可追溯、体现工程方法。
-
----
 
 ##  Project Overview（项目概述）
 
