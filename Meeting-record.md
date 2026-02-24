@@ -102,7 +102,10 @@ Absentees:NONE
 | 9 | 编写Belbin Team Role Asssessment | 梁加桐 |
 | 10 | 为软件功能初步拟定测试流程 |梁加桐 |
 | 11 | 编写isssue tracker |梁加桐 |
-| 12 | 调查 |康嘉文 |
+| 12 | 调研滑板车 |刘睿希 |
+| 13 | 建立Wiki框架 |刘睿希 |
+| 14 | 建立Github仓库以及权限分配 |刘睿希 |
+
 
 # Attendance Record
 
