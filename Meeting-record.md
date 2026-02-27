@@ -1,13 +1,13 @@
 # Meeting record
 ## Sprint 1 Planning Meeting
 
--Date:2026/2/20
--Time:1 hour
--Location / Online: Online
--Chair (Scrum Master):刘睿希
--Note Taker:梁加桐
--Attendees:刘睿希，梁加桐，康嘉文
--Absentees:NONE
+- Date:2026/2/20
+- Time:1 hour
+- Location / Online: Online
+- Chair (Scrum Master):刘睿希
+- Note Taker:梁加桐
+- Attendees:刘睿希，梁加桐，康嘉文
+- Absentees:NONE
 ### Meeting Goal
 - 分析作业要求
 - 提炼作业要义
