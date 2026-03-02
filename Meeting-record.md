@@ -95,3 +95,28 @@
 | 14 | 建立Github仓库以及权限分配 |刘睿希 |
 
 # Sprint 1 Weekly Sync
+
+- Date:2026/2/27
+- Time:15 mins
+- Location / Online: Online
+- Chair (Scrum Master):刘睿希
+- Note Taker:梁加桐
+- Attendees:刘睿希，梁加桐，康嘉文
+- Absentees:NONE
+
+## Progress
+| Finish Task | Assignee | 
+|-----|---------|
+| 程序架构设计 | 康嘉文 | 
+| Belbin成员能力分析文件 | 梁加桐 |
+| 会议记录与wiki架构设计 | 刘睿希 |
+
+
+## Action Items
+| Task | Assignee | Deadline |
+|-----|---------|--------------|
+| 前端网页设计 | 康嘉文 | 3/7 |
+| 测试与自动化 | 梁加桐 | 3/7 |
+| issues 管理 | 梁加桐 | 3/7 |
+| wiki编写 | 刘睿希 | 3/7 |
+| 社会调研 | 刘睿希| 3/7 |
