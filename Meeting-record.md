@@ -94,4 +94,4 @@
 | 13 | 建立Wiki框架 |刘睿希 |
 | 14 | 建立Github仓库以及权限分配 |刘睿希 |
 
-# Sprint Status Meeting（Sprint 1 Weekly Sync）
+# Sprint 1 Weekly Sync
