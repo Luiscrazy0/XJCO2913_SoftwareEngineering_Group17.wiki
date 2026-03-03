@@ -67,42 +67,44 @@
 
 ---
 
-erDiagram
+@startuml
 
-    USER {
-        UUID id PK
-        string email
-        string passwordHash
-        string role
-    }
+entity User {
+  +id : UUID <<PK>>
+  email : string
+  passwordHash : string
+  role : enum
+}
 
-    SCOOTER {
-        UUID id PK
-        string location
-        string status
-    }
+entity Scooter {
+  +id : UUID <<PK>>
+  location : string
+  status : enum
+}
 
-    BOOKING {
-        UUID id PK
-        UUID userId FK
-        UUID scooterId FK
-        string hireType
-        datetime startTime
-        datetime endTime
-        string status
-        decimal totalCost
-    }
+entity Booking {
+  +id : UUID <<PK>>
+  userId : UUID <<FK>>
+  scooterId : UUID <<FK>>
+  hireType : enum
+  startTime : datetime
+  endTime : datetime
+  status : string
+  totalCost : decimal
+}
 
-    PAYMENT {
-        UUID id PK
-        UUID bookingId FK
-        decimal amount
-        string status
-    }
+entity Payment {
+  +id : UUID <<PK>>
+  bookingId : UUID <<FK>>
+  amount : decimal
+  status : string
+}
 
-    USER ||--o{ BOOKING : makes
-    SCOOTER ||--o{ BOOKING : reserved_for
-    BOOKING ||--|| PAYMENT : has
+User ||--o{ Booking
+Scooter ||--o{ Booking
+Booking ||--|| Payment
+
+@enduml
 ##  Architecture & Technology Decisions（架构与技术决策）
 
 **目的**：说明“为什么这样实现”。
