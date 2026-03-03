@@ -66,7 +66,42 @@
 * 图 + 每图 3–5 行说明
 
 ---
+erDiagram
 
+    USER {
+        UUID id PK
+        string email
+        string passwordHash
+        string role
+    }
+
+    SCOOTER {
+        UUID id PK
+        string location
+        string status
+    }
+
+    BOOKING {
+        UUID id PK
+        UUID userId FK
+        UUID scooterId FK
+        string hireType
+        datetime startTime
+        datetime endTime
+        string status
+        decimal totalCost
+    }
+
+    PAYMENT {
+        UUID id PK
+        UUID bookingId FK
+        decimal amount
+        string status
+    }
+
+    USER ||--o{ BOOKING : makes
+    SCOOTER ||--o{ BOOKING : reserved_for
+    BOOKING ||--|| PAYMENT : has
 ##  Architecture & Technology Decisions（架构与技术决策）
 
 **目的**：说明“为什么这样实现”。
