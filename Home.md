@@ -383,7 +383,7 @@ CANCELLED
 
 ---
 
-##  Testing Strategy（测试策略）
+##  🔴Testing Strategy（测试策略）
 
 **目的**：证明测试是系统化与自动化的。
 
