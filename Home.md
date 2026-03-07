@@ -140,19 +140,19 @@ Controller → Service → PrismaService → PostgreSQL
 后端采用 **模块化设计（Modular Architecture）**，基于 NestJS 的依赖注入系统组织代码。
 
 项目结构如下：
-src
-├─ app.module.ts
-├─ prisma
-│ ├─ prisma.module.ts
-│ └─ prisma.service.ts
-│
-├─ modules
-│ ├─ auth
-│ ├─ users
-│ ├─ scooters
-│ ├─ bookings
-│ └─ payments
-
+src  
+├─ app.module.ts  
+├─ prisma  
+│ ├─ prisma.module.ts  
+│ └─ prisma.service.ts  
+│  
+├─ modules  
+│ ├─ auth  
+│ ├─ users  
+│ ├─ scooters  
+│ ├─ bookings  
+│ └─ payments  
+ 
 每个模块通常包含：
 
 module/
