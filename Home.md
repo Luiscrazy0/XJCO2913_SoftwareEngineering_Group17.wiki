@@ -106,44 +106,7 @@
 
 ---
 
-```mermaid
-erDiagram
 
-    USER {
-        uuid id
-        string email
-        string passwordHash
-        string role
-    }
-
-    SCOOTER {
-        uuid id
-        string location
-        string status
-    }
-
-    BOOKING {
-        uuid id
-        uuid userId
-        uuid scooterId
-        string hireType
-        datetime startTime
-        datetime endTime
-        string status
-        float totalCost
-    }
-
-    PAYMENT {
-        uuid id
-        uuid bookingId
-        float amount
-        string status
-    }
-
-    USER ||--o{ BOOKING : makes
-    SCOOTER ||--o{ BOOKING : reserved
-    BOOKING ||--|| PAYMENT : paid_by
-```
 ## Architecture & Technology Decisions（架构与技术决策）
 
 ### 1. Overall Architecture
@@ -276,7 +239,44 @@ module/
 ---
 
 ### 2. Entity Relationships
+```mermaid
+erDiagram
 
+    USER {
+        uuid id
+        string email
+        string passwordHash
+        string role
+    }
+
+    SCOOTER {
+        uuid id
+        string location
+        string status
+    }
+
+    BOOKING {
+        uuid id
+        uuid userId
+        uuid scooterId
+        string hireType
+        datetime startTime
+        datetime endTime
+        string status
+        float totalCost
+    }
+
+    PAYMENT {
+        uuid id
+        uuid bookingId
+        float amount
+        string status
+    }
+
+    USER ||--o{ BOOKING : makes
+    SCOOTER ||--o{ BOOKING : reserved
+    BOOKING ||--|| PAYMENT : paid_by
+```
 系统实体之间的关系如下：
 User
 └── Booking (1:N)
