@@ -144,37 +144,223 @@ erDiagram
     SCOOTER ||--o{ BOOKING : reserved
     BOOKING ||--|| PAYMENT : paid_by
 ```
-##  Architecture & Technology Decisions（架构与技术决策）
+## Architecture & Technology Decisions（架构与技术决策）
 
-**目的**：说明“为什么这样实现”。
+### 1. Overall Architecture
 
-应写：
+本系统采用 **单体（Monolithic）Web 应用架构**。所有核心功能（认证、用户管理、滑板车管理、预订系统和支付记录）在同一后端服务中实现，通过模块化结构进行组织。
 
-* 架构选择（单体/微服务、并发处理思路）
-* 技术栈（Web 框架、数据库如 SQLite、前端库）
-* 关键设计权衡（复杂度、可维护性、时间成本）
+系统采用分层结构：
+Controller → Service → PrismaService → PostgreSQL
+(API层) (业务逻辑层) (ORM层) (数据库层)
 
-产出形式：
+各层职责：
 
-* 结构化小节 + 决策理由要点
+- **Controller**  
+  负责 HTTP API 的入口，接收请求并返回响应，同时调用 Service 层处理业务逻辑。
+
+- **Service**  
+  实现核心业务逻辑，例如数据校验、权限判断、订单计算以及跨模块调用。
+
+- **PrismaService**  
+  提供统一的数据库访问接口，封装 ORM 操作。
+
+- **PostgreSQL**  
+  负责数据持久化存储。
+
+这种结构能够实现良好的职责分离，提高系统的可维护性和扩展性。
+
+---
+
+### 2. Module-based Backend Design
+
+后端采用 **模块化设计（Modular Architecture）**，基于 NestJS 的依赖注入系统组织代码。
+
+项目结构如下：
+src
+├─ app.module.ts
+├─ prisma
+│ ├─ prisma.module.ts
+│ └─ prisma.service.ts
+│
+├─ modules
+│ ├─ auth
+│ ├─ users
+│ ├─ scooters
+│ ├─ bookings
+│ └─ payments
+
+每个模块通常包含：
+
+module/
+├─ controller.ts
+├─ service.ts
+└─ module.ts
+
+职责：
+
+- **controller.ts**  
+  定义 API 路由并处理 HTTP 请求。
+
+- **service.ts**  
+  实现具体业务逻辑并调用数据库。
+
+- **module.ts**  
+  将 Controller 和 Service 注册到 NestJS 的依赖注入系统。
+
+这种结构有利于团队协作开发，使不同功能模块相互独立。
 
 ---
 
-##  Data Model（数据模型）
+### 3. Technology Stack
 
-**目的**：明确持久化与关系。
+系统采用以下技术栈：
 
-应写：
+| Layer | Technology |
+|-----|-----|
+| Backend Framework | NestJS |
+| ORM | Prisma |
+| Database | PostgreSQL |
+| Authentication | JWT |
+| API Documentation | Swagger |
 
-* 实体与字段（User、Scooter、Booking、Payment、Issue）
-* 关系说明（1-N、状态字段等）
-* 索引或约束（如唯一性、外键）
+技术选择原因：
 
-产出形式：
+- **NestJS**  
+  提供结构化的模块体系和依赖注入机制，适合构建可维护的大型 Node.js 应用。
 
-* ER 图或类图 + 表结构摘要
+- **Prisma**  
+  类型安全的 ORM，能够提高数据库操作的开发效率，并减少 SQL 错误。
+
+- **PostgreSQL**  
+  稳定可靠的关系型数据库，支持事务和复杂查询，适合订单与支付数据管理。
+
+- **Swagger**  
+  自动生成 API 文档，方便团队测试和接口协作。
 
 ---
+
+### 4. Design Trade-offs
+
+在系统设计过程中考虑了以下权衡：
+
+**复杂度 vs 开发效率**
+
+- 选择 **单体架构** 而不是微服务，以减少部署复杂度并提高开发效率。
+- 对于课程项目规模，单体架构更易维护。
+
+**可维护性**
+
+- 使用 **模块化结构** 和 **分层架构**，便于未来扩展新功能。
+
+**开发时间**
+
+- 使用 **Prisma ORM** 代替手写 SQL，提高开发速度。
+- 使用 **Swagger 自动生成 API 文档**，减少额外文档维护成本。
+
+---
+
+## Data Model（数据模型）
+
+### 1. Core Entities
+
+系统主要包含以下实体：
+
+| Entity | Description |
+|------|------|
+| User | 系统用户，包括 Customer 和 Manager |
+| Scooter | 电动滑板车信息 |
+| Booking | 用户租赁订单 |
+| Payment | 支付记录 |
+
+---
+
+### 2. Entity Relationships
+
+系统实体之间的关系如下：
+User
+└── Booking (1:N)
+
+Scooter
+└── Booking (1:N)
+
+Booking
+└── Payment (1:1)
+
+说明：
+
+- 一个 **User** 可以创建多个 **Booking**。
+- 一个 **Scooter** 可以被多次预订。
+- 每个 **Booking** 对应一个 **Payment** 记录。
+
+---
+
+### 3. Entity Structure Summary
+
+#### User
+
+| Field | Type | Description |
+|------|------|------|
+| id | UUID | 用户唯一标识 |
+| email | String | 用户邮箱（唯一） |
+| passwordHash | String | 加密后的密码 |
+| role | Enum | 用户角色（CUSTOMER / MANAGER） |
+
+---
+
+#### Scooter
+
+| Field | Type | Description |
+|------|------|------|
+| id | UUID | 滑板车 ID |
+| location | String | 当前所在位置 |
+| status | Enum | 滑板车状态（AVAILABLE / UNAVAILABLE） |
+
+---
+
+#### Booking
+
+| Field | Type | Description |
+|------|------|------|
+| id | UUID | 订单 ID |
+| userId | UUID | 用户 ID |
+| scooterId | UUID | 滑板车 ID |
+| hireType | Enum | 租赁时长 |
+| startTime | DateTime | 租赁开始时间 |
+| endTime | DateTime | 租赁结束时间 |
+| status | Enum | 订单状态 |
+| totalCost | Float | 租赁费用 |
+
+订单状态：
+PENDING_PAYMENT
+CONFIRMED
+COMPLETED
+CANCELLED
+
+---
+
+#### Payment
+
+| Field | Type | Description |
+|------|------|------|
+| id | UUID | 支付 ID |
+| bookingId | UUID | 关联订单 |
+| amount | Float | 支付金额 |
+| status | String | 支付状态 |
+
+---
+
+### 4. Constraints and Data Integrity
+
+数据库使用以下约束保证数据一致性：
+
+- **User.email** 为唯一值（unique constraint）。
+- **Payment.bookingId** 为唯一值，确保一个订单只有一条支付记录。
+- **Booking.userId** 和 **Booking.scooterId** 为外键。
+- 所有主键使用 **UUID** 自动生成。
+
+这些约束能够保证系统数据的完整性，并避免重复或无效记录的产生。
+
 
 ##  Build & Run Guide（构建与运行）
 
