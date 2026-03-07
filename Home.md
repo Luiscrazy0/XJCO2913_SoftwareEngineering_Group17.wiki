@@ -252,7 +252,7 @@ erDiagram
     SCOOTER {
         uuid id
         string location
-        string status
+        enum status
     }
 
     BOOKING {
@@ -270,7 +270,7 @@ erDiagram
         uuid id
         uuid bookingId
         float amount
-        string status
+        enum status
     }
 
     USER ||--o{ BOOKING : makes
@@ -346,7 +346,7 @@ CANCELLED
 | id | UUID | 支付 ID |
 | bookingId | UUID | 关联订单 |
 | amount | Float | 支付金额 |
-| status | String | 支付状态 |
+| status | Enum | 支付状态 |
 
 ---
 
