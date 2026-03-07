@@ -1,7 +1,7 @@
 # Electric Scooter Hiring System
 
 
-🟢##  Project Overview（项目概述）
+##  🟢Project Overview（项目概述）
 
 ### 项目目标
 
@@ -57,7 +57,7 @@
 - 自动化测试与持续集成
 - 团队协作与文档规范
 
-🔴##  Problem Domain Analysis（问题域分析 / 可含 SQIRO）
+##  🔴Problem Domain Analysis（问题域分析 / 可含 SQIRO）
 
 **目的**：说明需求来源与设计依据（简洁版）。
 
@@ -73,7 +73,7 @@
 
 ---
 
-🔴##  Requirements（需求）
+##  🔴Requirements（需求）
 
 **目的**：定义系统必须实现的内容与质量标准。
 
@@ -89,7 +89,7 @@
 
 ---
 
-🔴##  System Modelling（系统建模 / UML）
+##  🔴System Modelling（系统建模 / UML）
 
 **目的**：展示设计思路与系统结构。
 
@@ -107,7 +107,7 @@
 ---
 
 
-🟢## Architecture & Technology Decisions（架构与技术决策）
+## 🟢Architecture & Technology Decisions（架构与技术决策）
 
 ### 1. Overall Architecture
 
@@ -223,7 +223,7 @@ module/
 
 ---
 
-🟢## Data Model（数据模型）
+## 🟢Data Model（数据模型）
 
 ### 1. Core Entities
 
@@ -363,7 +363,7 @@ CANCELLED
 这些约束能够保证系统数据的完整性，并避免重复或无效记录的产生。
 
 
-🔴##  Build & Run Guide（构建与运行）
+##  🔴Build & Run Guide（构建与运行）
 
 **目的**：评分者可按步骤本地运行。
 
@@ -400,7 +400,7 @@ CANCELLED
 
 ---
 
-🔴##  Development Workflow（开发流程）
+##  🔴Development Workflow（开发流程）
 
 **目的**：展示团队如何协作与交付。
 
@@ -420,7 +420,7 @@ CANCELLED
 
 
 
-🔴##  User & Manager Guide（使用说明）
+##  🔴User & Manager Guide（使用说明）
 
 **目的**：演示与评估可用性。
 
