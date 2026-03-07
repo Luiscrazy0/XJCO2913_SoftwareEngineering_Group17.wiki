@@ -238,7 +238,7 @@ module/
 
 ---
 
-### 2. Entity Relationships
+### 2. Entity Diagram
 ```mermaid
 erDiagram
 
