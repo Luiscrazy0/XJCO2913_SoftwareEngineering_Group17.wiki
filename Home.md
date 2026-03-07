@@ -277,7 +277,7 @@ erDiagram
     SCOOTER ||--o{ BOOKING : reserved
     BOOKING ||--|| PAYMENT : paid_by
 ```
-系统实体之间的关系如下：
+系统实体之间的关系如下： 
 User
 └── Booking (1:N)
 
