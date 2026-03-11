@@ -120,3 +120,36 @@
 | issues 管理 | 梁加桐 | 3/7 |
 | wiki编写 | 刘睿希 | 3/7 |
 | 社会调研 | 刘睿希| 3/7 |
+
+# Sprint 1 Weekly Sync 2
+
+- **Date:** 2026/3/7
+- **Time:** 15 mins
+- **Location / Online:** Online
+- **Chair (Scrum Master):** 刘睿希
+- **Note Taker:** 梁加桐
+- **Attendees:** 刘睿希，梁加桐，康嘉文
+- **Absentees:** NONE
+
+## Progress
+
+| Finish Task | Assignee |
+|-------------|----------|
+| 采用Prisma作为ORM，完成后端auth和user模块 | 康嘉文 |
+| 完成issue: database connection and ORM | 康嘉文 |
+| 完成issue tracker的撰写 | 梁加桐 |
+| 维护wiki | 刘睿希 |
+| 完成社会调研 | 刘睿希 |
+| 绘制ER图 | 刘睿希 |
+| 绘制用例图 | 刘睿希 |
+
+## Action Items
+
+| Task | Assignee | Deadline |
+|------|----------|----------|
+| 完成后端剩余模块 | 康嘉文 | 3/14 |
+| 完成数据库连接 | 康嘉文 | 3/14 |
+| 完成测试流程的初始化 | 梁加桐 | 3/14 |
+| 维护测试流程 | 梁加桐 | 3/14 |
+| 绘制系统流程图 | 刘睿希 | 3/14 |
+| 撰写会议记录 | 刘睿希 | 3/14 |
