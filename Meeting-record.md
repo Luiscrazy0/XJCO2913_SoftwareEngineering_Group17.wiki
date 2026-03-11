@@ -29,10 +29,10 @@
 | 前端网页设计 | 康嘉文 (@KKTIME2024) | [#14](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/14) |
 | 后端程序设计 | 康嘉文 (@KKTIME2024) | [#11](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/11) [#3](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/3) [#4](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/4) [#5](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/5) [#6](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/6) [#7](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/7) [#8](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/8) [#9](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/9) [#10](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/10) |
 | 数据库结构设计 | 康嘉文 (@KKTIME2024) | [#1](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/1) |
-| 测试与自动化 | 梁加桐 (@SnouV) | [#12](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/12) |
-| issues 管理 | 梁加桐 (@SnouV) | [#13](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/13) |
-| wiki总编 | 刘睿希 (@Luiscrazy0) | [#14](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/14) |
-| 社会调研 | 刘睿希 (@Luiscrazy0) | [#15](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/15) |
+| 测试与自动化 | 梁加桐 (@SnouV) | [#15](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/15) |
+| issues 管理 | 梁加桐 (@SnouV) | [#16](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/16) |
+| wiki总编 | 刘睿希 (@Luiscrazy0) | [#17](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/17) |
+| 社会调研 | 刘睿希 (@Luiscrazy0) | [#18](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/18) |
 
 ## Risks / Issues
 - 团队对程序相关技术不熟悉
