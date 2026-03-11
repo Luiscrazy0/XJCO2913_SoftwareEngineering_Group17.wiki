@@ -26,13 +26,13 @@
 ## Task Allocation
 | Task | Assignee | Related Issue |
 | :--- | :--- | :--- |
-| 前端网页设计 | 康嘉文 | [#11](https://github.com/yourname/backend/issues/11) |
-| 后端程序设计 | 康嘉文 | [#2](https://github.com/yourname/backend/issues/2) [#3](https://github.com/yourname/backend/issues/3) [#4](https://github.com/yourname/backend/issues/4) [#5](https://github.com/yourname/backend/issues/5) [#6](https://github.com/yourname/backend/issues/6) [#7](https://github.com/yourname/backend/issues/7) [#8](https://github.com/yourname/backend/issues/8) [#9](https://github.com/yourname/backend/issues/9) [#10](https://github.com/yourname/backend/issues/10) |
-| 数据库结构设计 | 康嘉文 | [#1](https://github.com/yourname/backend/issues/1) |
-| 测试与自动化 | 梁加桐 | [#12](https://github.com/yourname/backend/issues/12) |
-| issues 管理 | 梁加桐 | [#13](https://github.com/yourname/backend/issues/13) |
-| wiki总编 | 刘睿希 | [#14](https://github.com/yourname/backend/issues/14) |
-| 社会调研 | 刘睿希 | [#15](https://github.com/yourname/backend/issues/15) |
+| 前端网页设计 | 康嘉文 (@KKTIME2024) | [#11](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/11) |
+| 后端程序设计 | 康嘉文 (@KKTIME2024) | [#2](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/2) [#3](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/3) [#4](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/4) [#5](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/5) [#6](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/6) [#7](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/7) [#8](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/8) [#9](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/9) [#10](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/10) |
+| 数据库结构设计 | 康嘉文 (@KKTIME2024) | [#1](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/1) |
+| 测试与自动化 | 梁加桐 (@SnouV) | [#12](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/12) |
+| issues 管理 | 梁加桐 (@SnouV) | [#13](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/13) |
+| wiki总编 | 刘睿希 (@Luiscrazy0) | [#14](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/14) |
+| 社会调研 | 刘睿希 (@Luiscrazy0) | [#15](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/15) |
 
 ## Risks / Issues
 - 团队对程序相关技术不熟悉
