@@ -475,7 +475,35 @@ CANCELLED
 产出形式：
 
 * 分步骤命令块与最少解释
+要启动这个电动车租赁系统程序，请按照以下步骤操作。该项目包含后端（NestJS + Prisma + PostgreSQL）和前端（React + Vite）两部分。
 
+前置要求
+安装 Node.js (推荐 v18+)
+安装 PostgreSQL 数据库，并创建一个数据库（例如名为 scooter_db）
+确保 PostgreSQL 服务正在运行
+启动步骤
+设置后端数据库环境：
+
+在 backend/ 目录下创建 [.env](vscode-file://vscode-app/c:/Users/29620/AppData/Local/Programs/Microsoft%20VS%20Code/072586267e/resources/app/out/vs/code/electron-browser/workbench/workbench.html) 文件，添加以下内容（根据你的 PostgreSQL 配置调整）：
+将 username、password 和数据库名替换为实际值。
+安装后端依赖并设置数据库：
+
+打开终端，进入 backend/ 目录：
+启动后端服务：
+
+在 backend/ 目录下运行：
+后端将在 http://localhost:3000 运行，API 文档可在 http://localhost:3000/api 查看。
+安装前端依赖：
+
+打开新终端，进入 frontend/ 目录：
+启动前端应用：
+
+在 frontend/ 目录下运行：
+前端将在 http://localhost:5173 运行。
+验证启动
+访问 http://localhost:5173 查看前端界面。
+后端 API 可通过 http://localhost:3000 访问。
+如果遇到问题，请检查数据库连接或端口冲突。
 ---
 
 ##  🔴Testing Strategy（测试策略）
