@@ -155,3 +155,249 @@
 | Create system flow diagram | 刘睿希 | 3/14 |
 | Maintain wiki | 刘睿希 | 3/14 |
 
+# Sprint 1 Review and Retrospective
+
+**Sprint Period**: 2026/02/20 - 2026/03/14
+**Team**: Liu Ruixi (Scrum Master), Kang Jiawen (Developer), Liang Jiatong (Developer)
+
+---
+
+## 1. Sprint Review
+
+### 1.1 Sprint Goal Review
+
+The core goals of Sprint 1 were:
+
+1. Implement user registration and login functionality
+2. Build the frontend and backend infrastructure (Node.js + React + PostgreSQL)
+3. Establish team collaboration processes and infrastructure (GitHub Issues, Wiki, testing framework)
+
+### 1.2 Completion Summary
+
+**All Sprint 1 planned tasks are completed** ✅
+
+| PBI/Task | Description | Assignee | Status |
+| :--- | :--- | :--- | :--- |
+| User registration & login | Frontend UI and backend authentication module | Kang Jiawen | ✅ Done |
+| Frontend web design | Basic framework for user and admin interfaces | Kang Jiawen | ✅ Done |
+| Backend development | Auth, user modules; Prisma as ORM | Kang Jiawen | ✅ Done |
+| Database design | ER diagram, database schema | Kang Jiawen, Liu Ruixi | ✅ Done |
+| Testing & automation | Test process initialization and documentation | Liang Jiatong | ✅ Done |
+| Issue management | Issue tracker and label system | Liang Jiatong | ✅ Done |
+| Wiki editing | Wiki framework setup and maintenance | Liu Ruixi | ✅ Done |
+| Social research | SQIRO investigation and analysis | Liu Ruixi | ✅ Done |
+| Documentation | Belbin team role analysis, use case diagram, system flow diagram | All | ✅ Done |
+| Docker configuration | GitHub Actions Docker packaging | Kang Jiawen | ✅ Done |
+
+### 1.3 Demonstration
+
+**Deliverable software increments**:
+
+1. **User Registration/Login Interface**
+   - Users can complete account registration and login
+   - Password encryption and session management
+
+2. **Database Connection**
+   - PostgreSQL database operational
+   - Prisma ORM configured with migration support
+
+3. **Dual Interface Architecture**
+   - User interface: for rental functions
+   - Admin interface: for account management and maintenance
+
+*[Screenshots/demo recording link inserted here]*
+
+### 1.4 Burndown Chart Analysis
+Remaining Work (Story Points)
+    | 
+ 25 |●
+    |  \
+ 20 |   \
+    |    ●
+ 15 |      \
+    |       ●
+ 10 |         \
+    |          ●
+  5 |            \
+    |             ●
+  0 |___________________ Time
+     W1    W2    W3    W4
+
+
+**Analysis**:
+- Sprint 1 duration: approximately 3.5 weeks (2/20 - 3/14)
+- Slightly slower progress in Week 1 (team familiarization with tech stack)
+- Accelerated in Week 2: ORM integration, auth module, ER diagram completed
+- Week 3: All remaining tasks completed as planned
+
+### 1.5 Technical Decisions & Outcomes
+
+| Decision | Result |
+| :--- | :--- |
+| Frontend framework | React ✅ |
+| Backend framework | Node.js ✅ |
+| Database | PostgreSQL ✅ |
+| ORM | Prisma ✅ |
+| Containerization | Docker + GitHub Actions ✅ |
+| Version control | Feature branch workflow ✅ |
+| Meeting mechanism | Weekly sync every Wednesday ✅ |
+
+### 1.6 Product Backlog Update
+
+Based on Sprint 1 completion, the following **Priority 2** tasks are confirmed for Sprint 2:
+
+| ID | Description | Type |
+| :--- | :--- | :--- |
+| 2 | Store customer's card details for quicker bookings | F |
+| 3 | Good security for user accounts (if ID 2) | NF |
+| 7 | Send booking confirmation via email | F |
+| 9 | (Staff) Take bookings for unregistered users | F |
+| 10 | Update e-scooter status from available to unavailable | F |
+| 11 | Option to extend current booking | F |
+| 13 | Send short feedback for issues/faults | F |
+| 17 | Display scooter list availability (availability/location) | F |
+| 18 | Display five scooter locations on a visual map | F |
+| 20 | View combined daily income over a week duration | F |
+| 21 | Plot weekly income graphically (if ID 19,20) | F |
+| 22 | Discount for frequent users, students, senior citizens | F |
+| 23 | Support usage by multiple clients simultaneously | F |
+| 24 | Provide a responsive user interface | NF |
+| 25 | Address accessibility issues (colour, font, etc) | NF |
+
+**Technical decision updates**:
+- Map API selected: **AutoNavi (Gaode) Map** ✅
+- Automation pipeline: will be added after Sprint 2 main features are completed
+
+---
+
+## 2. Sprint Retrospective
+
+### 2.1 What Went Well (Continue Doing)
+
+Practices that worked well and should continue:
+
+- ✅ **Full attendance at sync meetings**: Weekly Sync held on time with no absences
+
+- ✅ **Clear task tracking**: GitHub Issues + Milestones + Labels system functioned well; each issue had clear assignee and closer
+
+- ✅ **Documentation first**: Wiki structure well-designed; ER diagram, use case diagram, system flow diagram delivered on time
+
+- ✅ **Rapid tech stack adoption**: Team quickly completed technology selection and integration despite initial unfamiliarity
+
+- ✅ **Appropriate task granularity**: Issues were properly sized with clear acceptance criteria
+
+- ✅ **Effective cross-role collaboration**: Backend (Kang Jiawen), testing/process (Liang Jiatong), documentation/management (Liu Ruixi) worked smoothly together
+
+- ✅ **Version control discipline**: Feature branch workflow executed properly; GitHub Actions Docker packaging configured
+
+### 2.2 What Can Be Improved (Start Doing / Stop Doing)
+
+#### Start Doing (for Sprint 2)
+
+| Improvement | Description |
+| :--- | :--- |
+| 🔄 **Daily standups** | Current weekly sync is too infrequent; increase to 2-3 short meetings per week (≤15 min) or use async updates |
+| 🔄 **Code review process** | PR review process was informal in Sprint 1; establish mandatory "at least 1 approval per PR" rule |
+| 🔄 **Test coverage tracking** | Automation will be added after Sprint 2 features are complete; set coverage target (suggest 60%+) |
+| 🔄 **Technical documentation sync** | Liu Ruixi to maintain technical description documents synced with Kang Jiawen's implementation |
+| 🔄 **Map API integration plan** | AutoNavi Map API key application and technical pre-study needed |
+
+#### Stop Doing (for Sprint 2)
+
+| Stop Item | Description |
+| :--- | :--- |
+| ❌ **Task over-concentration** | All backend tasks assigned to Kang Jiawen in Sprint 1; distribute more evenly in Sprint 2 |
+| ❌ **Technical decision delays** | Map API now confirmed (AutoNavi); avoid similar decision拖延 |
+| ❌ **Insufficient async communication** | Increase instant communication channels for daily issues beyond sync meetings |
+
+### 2.3 Velocity Analysis
+
+**Sprint 1 Completion Statistics**:
+
+| Metric | Value |
+| :--- | :--- |
+| Issues completed | 16 issues (#2-#18) |
+| Estimated story points | ~34 points (estimated 1-3 points/issue) |
+| Sprint 1 duration | 23 days (2/20 - 3/14) |
+| Average velocity | ~10.3 points/week |
+
+**Sprint 2 Suggested Capacity**:
+- Based on Sprint 1 velocity, suggest planning **25-30 story points** for Sprint 2 (estimated 3 weeks)
+- 15 Priority 2 tasks expected to be completed within Sprint 2
+
+### 2.4 Process Improvement Goals
+
+| Improvement | Specific Target | Assignee | Deadline |
+| :--- | :--- | :--- | :--- |
+| Establish code review process | Each PR requires at least 1 approval before merge | Kang Jiawen | Sprint 2 Week 1 |
+| Increase standup frequency | 2 sync meetings per week (Mon + Thu), ≤15 min each | Liu Ruixi | Start of Sprint 2 |
+| Improve automated testing | CI/CD unit test automation; 60% coverage target | Liang Jiatong | End of Sprint 2 |
+| Technical documentation sync | Liu Ruixi maintains technical docs synced with Kang Jiawen's implementation | Liu Ruixi | Throughout Sprint 2 |
+| Balance task distribution | Distribute backend tasks to avoid bottleneck on Kang Jiawen | Liu Ruixi (SM) | Sprint 2 Planning |
+| Map API integration | Complete AutoNavi Map API integration; visualize 5 locations | Kang Jiawen | Sprint 2 Week 2 |
+
+### 2.5 Team Health
+
+| Dimension | Rating (1-5) | Notes |
+| :--- | :--- | :--- |
+| Team collaboration | 4.5 | Smooth communication, good coordination |
+| Technical confidence | 3.5 | Still unfamiliar with some technologies, but improving significantly |
+| Workload | 4.0 | Reasonable task volume, no overload |
+| Tool proficiency | 3.5 | GitHub workflow needs continued familiarization |
+| Overall satisfaction | 4.0 | Team satisfied with Sprint 1 outcomes |
+
+### 2.6 Sprint 1 Key Takeaways
+
+> **Key Achievement**: Sprint 1 successfully validated the team's technology choices and collaboration model. Despite initial unfamiliarity with the tech stack (risks identified: "unfamiliar with programming technologies", "unfamiliar with GitHub branching and merging"), the team delivered all committed tasks through rapid learning, clear task allocation, and timely sync meetings.
+>
+> **Key Lessons**: Risk of task concentration needs attention; test automation should be started earlier; sync meeting frequency can be increased.
+
+### 2.7 Issue Management Status
+
+Liang Jiatong continues to manage the issue tracker, including:
+- Label management (priority, type, status)
+- Milestone (Sprint) configuration
+- Bug tracking from (automated) testing
+- Ensuring each issue includes problem description, executor, and closer
+
+---
+
+## 3. Sprint 2 Preparation
+
+### 3.1 Sprint 2 Draft Goal
+
+Based on Priority 2 task list, the proposed Sprint 2 goal is:
+> Implement core rental business features including: map location selection (AutoNavi), multi-client concurrency, discount system, email confirmation, feedback system, revenue statistics charts, and improve security and responsive UI.
+
+### 3.2 Team Roles (Continuing Sprint 1 Structure)
+
+| Role | Member | Primary Responsibilities (Sprint 2) |
+| :--- | :--- | :--- |
+| Scrum Master / Wiki + Tech Docs | Liu Ruixi | Facilitate meetings, technical/functional documentation, Wiki maintenance, team coordination |
+| Backend + Frontend Development | Kang Jiawen | Feature implementation (15 Priority 2 items), AutoNavi Map integration, API development |
+| Testing + Issue Management | Liang Jiatong | Testing process (automation after features complete), issue tracking, CI/CD, label/milestone management |
+
+### 3.3 Technical Decisions Confirmed
+
+| Decision | Status |
+| :--- | :--- |
+| Map API | AutoNavi (Gaode) Map ✅ |
+| Automation testing timing | To be added after Sprint 2 main features are completed ✅ |
+| Issue management | Liang Jiatong continues as issue tracker owner ✅ |
+
+---
+
+## 4. Upcoming Meetings
+
+| Meeting | Date | Duration | Format |
+| :--- | :--- | :--- | :--- |
+| Sprint 1 Review | 2026/03/14 | 30-45 min | Online |
+| Sprint 1 Retrospective | 2026/03/14 | 30 min | Online |
+| Sprint 2 Planning | 2026/03/16 | 1 hour | Online |
+| First Standup (Sprint 2) | 2026/03/17 | 15 min | Online |
+
+---
+
+**Document prepared by**: Liu Ruixi
+**Reviewed by**: Kang Jiawen, Liang Jiatong
+**Date**: 2026/03/14
