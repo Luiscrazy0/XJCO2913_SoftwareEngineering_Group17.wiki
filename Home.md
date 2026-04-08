@@ -499,12 +499,8 @@ CANCELLED
 启动前端应用：
 
 在 frontend/ 目录下运行：
+前端将在 http://localhost:5173/ 运行。 验证启动 访问 http://localhost:5173/ 查看前端界面。 后端 API 可通过 http://localhost:3000/ 访问。 如果遇到问题，请检查数据库连接或端口冲突。
 
-前端将在 http://localhost:5173 运行。
-验证启动
-访问 http://localhost:5173 查看前端界面。
-后端 API 可通过 http://localhost:3000 访问。
-如果遇到问题，请检查数据库连接或端口冲突。
 ---
 
 ## 🔴 测试策略
