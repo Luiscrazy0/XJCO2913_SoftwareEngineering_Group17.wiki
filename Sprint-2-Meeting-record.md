@@ -1,4 +1,4 @@
-```markdown
+
 # Sprint 2 Planning Meeting
 
 - **Date**: [To be filled]
@@ -154,4 +154,3 @@
 | 21 | Technical/feature description documentation | Liu Ruixi |
 | 22 | System architecture updates and diagrams | Liu Ruixi |
 | 23 | Code review facilitation and team coordination | Liu Ruixi |
-```
