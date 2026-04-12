@@ -305,7 +305,7 @@ The core goals of Sprint 2 were:
 *[Screenshots/demo recording link inserted here]*
 
 ### 1.4 Burndown Chart Analysis
-
+```markdown
 Remaining Work (Story Points)
     |
  30 |●
@@ -323,7 +323,7 @@ Remaining Work (Story Points)
   0 |_______________ Time
     W1   W2   W3   W4
     (3/14-3/20-3/27-4/3-4/10)
-
+```
 **Analysis**:
 - Sprint 2 duration: 4 weeks (3/14 - 4/10)
 - Week 1: Map API integration and initial backend work completed
