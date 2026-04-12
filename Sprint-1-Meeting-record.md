@@ -5,9 +5,9 @@
 - Date:2026/2/20
 - Time:1 hour
 - Location / Online: Online
-- Chair (Scrum Master):刘睿希
-- Note Taker:梁加桐
-- Attendees:刘睿希，梁加桐，康嘉文
+- Chair (Scrum Master):Ruixi Liu
+- Note Taker:Jiatong Liang
+- Attendees:Ruixi Liu, Jiatong Liang, Jiawen Kang
 - Absentees:NONE
 ## Meeting Goal
 - Analyze assignment requirements
@@ -27,13 +27,13 @@
 ## Task Allocation
 | Task | Assignee | Related Issue |
 | :--- | :--- | :--- |
-| Frontend web design | 康嘉文 (@KKTIME2024) | [#14](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/14) |
-| Backend development | 康嘉文 (@KKTIME2024) | [#11](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/11) [#3](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/3) [#4](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/4) [#5](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/5) [#6](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/6) [#7](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/7) [#8](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/8) [#9](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/9) [#10](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/10) |
-| Database schema design | 康嘉文 (@KKTIME2024) | [#2](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/2) |
-| Testing and automation | 梁加桐 (@SnouV) | [#15](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/15) |
-| Issue management | 梁加桐 (@SnouV) | [#16](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/16) |
-| Wiki editor-in-chief | 刘睿希 (@Luiscrazy0) | [#17](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/17) |
-| Social research | 刘睿希 (@Luiscrazy0) | [#18](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/18) |
+| Frontend web design | Jiawen Kang (@KKTIME2024) | [#14](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/14) |
+| Backend development | Jiawen Kang (@KKTIME2024) | [#11](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/11) [#3](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/3) [#4](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/4) [#5](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/5) [#6](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/6) [#7](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/7) [#8](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/8) [#9](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/9) [#10](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/10) |
+| Database schema design | Jiawen Kang (@KKTIME2024) | [#2](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/2) |
+| Testing and automation | Jiatong Liang (@SnouV) | [#15](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/15) |
+| Issue management | Jiatong Liang (@SnouV) | [#16](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/16) |
+| Wiki editor-in-chief | Ruixi Liu (@Luiscrazy0) | [#17](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/17) |
+| Social research | Ruixi Liu (@Luiscrazy0) | [#18](https://github.com/Luiscrazy0/XJCO2913_SoftwareEngineering_Group17/issues/18) |
 
 ## Risks / Issues
 - The team is unfamiliar with programming-related technologies
@@ -44,7 +44,7 @@
 - Lack of research and experience to support specific requirements
 
 ## Action Insturctions
-- 康嘉文：
+- Jiawen Kang:
 
 | num | instruction | 
 |-----|-----|
@@ -55,7 +55,7 @@
 |3|The server must handle concurrent connections from multiple clients|
 |4|Select a Git version|
 
-- 梁加桐: 
+- Jiatong Liang: 
 
 | num | instruction | 
 |-----|-----|
@@ -68,7 +68,7 @@
 |5|Each issue should include the problem, executor, and person responsible for closing it|
 |6|Investing significant effort in testing is worthwhile; include testing strategies and evidence of various test types in documentation|
 
-- 刘睿希: 
+- Ruixi Liu: 
 
 | num | instruction | 
 |-----|-----|
@@ -81,84 +81,84 @@
 ## Action Items
 | Num | Item | 负责人 | 
 |-----|--------|--------|
-| 1 | Support user accounts and login |康嘉文 |
-| 2 | View rental options and pricing: 1 hour, 4 hours, 1 day, 1 week |康嘉文 |
-| 3 | Book an e-scooter: select scooter ID and rental duration |康嘉文 |
-| 4 | Process credit card payments for bookings (simulated) |康嘉文 |
-| 5 | Store and display booking confirmation information |康嘉文 |
-| 6 | Cancel bookings |康嘉文 |
-| 7 | Configure scooter details and pricing |康嘉文 |
-| 8 | View weekly revenue by rental type (track popular durations) |康嘉文 |
-| 9 | Write Belbin Team Role Assessment | 梁加桐 |
-| 10 | Draft initial testing process for software functions |梁加桐 |
-| 11 | Write issue tracker |梁加桐 |
-| 12 | Conduct scooter research |刘睿希 |
-| 13 | Build Wiki framework |刘睿希 |
-| 14 | Set up GitHub repository and permissions |刘睿希 |
+| 1 | Support user accounts and login |Jiawen Kang |
+| 2 | View rental options and pricing: 1 hour, 4 hours, 1 day, 1 week |Jiawen Kang |
+| 3 | Book an e-scooter: select scooter ID and rental duration |Jiawen Kang |
+| 4 | Process credit card payments for bookings (simulated) |Jiawen Kang |
+| 5 | Store and display booking confirmation information |Jiawen Kang |
+| 6 | Cancel bookings |Jiawen Kang |
+| 7 | Configure scooter details and pricing |Jiawen Kang |
+| 8 | View weekly revenue by rental type (track popular durations) |Jiawen Kang |
+| 9 | Write Belbin Team Role Assessment | Jiatong Liang |
+| 10 | Draft initial testing process for software functions |Jiatong Liang |
+| 11 | Write issue tracker |Jiatong Liang |
+| 12 | Conduct scooter research |Ruixi Liu |
+| 13 | Build Wiki framework |Ruixi Liu |
+| 14 | Set up GitHub repository and permissions |Ruixi Liu |
 
 # Sprint 1 Weekly Sync 1
 
 - Date:2026/2/27
 - Time:15 mins
 - Location / Online: Online
-- Chair (Scrum Master):刘睿希
-- Note Taker:梁加桐
-- Attendees:刘睿希，梁加桐，康嘉文
+- Chair (Scrum Master):Ruixi Liu
+- Note Taker:Jiatong Liang
+- Attendees:Ruixi Liu, Jiatong Liang, Jiawen Kang
 - Absentees:NONE
 
 ## Progress
 | Finish Task | Assignee | 
 |-----|---------|
-| System architecture design | 康嘉文 | 
-| Belbin team role analysis document | 梁加桐 |
-| Meeting records and wiki structure design | 刘睿希 |
+| System architecture design | Jiawen Kang | 
+| Belbin team role analysis document | Jiatong Liang |
+| Meeting records and wiki structure design | Ruixi Liu |
 
 ## Action Items
 | Task | Assignee | Deadline |
 |-----|---------|--------------|
-| Frontend web design | 康嘉文 | 3/7 |
-| Testing and automation | 梁加桐 | 3/7 |
-| Issue management | 梁加桐 | 3/7 |
-| Wiki writing | 刘睿希 | 3/7 |
-| Social research | 刘睿希| 3/7 |
+| Frontend web design | Jiawen Kang | 3/7 |
+| Testing and automation | Jiatong Liang | 3/7 |
+| Issue management | Jiatong Liang | 3/7 |
+| Wiki writing | Ruixi Liu | 3/7 |
+| Social research | Ruixi Liu| 3/7 |
 
 # Sprint 1 Weekly Sync 2
 
 - **Date:** 2026/3/7
 - **Time:** 15 mins
 - **Location / Online:** Online
-- **Chair (Scrum Master):** 刘睿希
-- **Note Taker:** 梁加桐
-- **Attendees:** 刘睿希，梁加桐，康嘉文
+- **Chair (Scrum Master):** Ruixi Liu
+- **Note Taker:** Jiatong Liang
+- **Attendees:** Ruixi Liu, Jiatong Liang, Jiawen Kang
 - **Absentees:** NONE
 
 ## Progress
 
 | Finish Task | Assignee |
 |-------------|----------|
-| Adopt Prisma as ORM; completed backend auth and user modules | 康嘉文 |
-| Completed issue: database connection and ORM | 康嘉文 |
-| Completed writing of issue tracker | 梁加桐 |
-| Maintained wiki | 刘睿希 |
-| Completed social research | 刘睿希 |
-| Created ER diagram | 刘睿希 |
-| Created use case diagram | 刘睿希 |
+| Adopt Prisma as ORM; completed backend auth and user modules | Jiawen Kang |
+| Completed issue: database connection and ORM | Jiawen Kang |
+| Completed writing of issue tracker | Jiatong Liang |
+| Maintained wiki | Ruixi Liu |
+| Completed social research | Ruixi Liu |
+| Created ER diagram | Ruixi Liu |
+| Created use case diagram | Ruixi Liu |
 
 ## Action Items
 
 | Task | Assignee | Deadline |
 |------|----------|----------|
-| Complete remaining backend modules | 康嘉文 | 3/14 |
-| Complete database connection | 康嘉文 | 3/14 |
-| Initialize testing process | 梁加桐 | 3/14 |
-| Maintain testing process | 梁加桐 | 3/14 |
-| Create system flow diagram | 刘睿希 | 3/14 |
-| Maintain wiki | 刘睿希 | 3/14 |
+| Complete remaining backend modules | Jiawen Kang | 3/14 |
+| Complete database connection | Jiawen Kang | 3/14 |
+| Initialize testing process | Jiatong Liang | 3/14 |
+| Maintain testing process | Jiatong Liang | 3/14 |
+| Create system flow diagram | Ruixi Liu | 3/14 |
+| Maintain wiki | Ruixi Liu | 3/14 |
 
 # Sprint 1 Review and Retrospective
 
 **Sprint Period**: 2026/02/20 - 2026/03/14
-**Team**: Liu Ruixi (Scrum Master), Kang Jiawen (Developer), Liang Jiatong (Developer)
+**Team**: Ruixi Liu (Scrum Master), Jiawen Kang (Developer), Jiatong Liang (Developer)
 
 ---
 
@@ -178,16 +178,16 @@ The core goals of Sprint 1 were:
 
 | PBI/Task | Description | Assignee | Status |
 | :--- | :--- | :--- | :--- |
-| User registration & login | Frontend UI and backend authentication module | Kang Jiawen | ✅ Done |
-| Frontend web design | Basic framework for user and admin interfaces | Kang Jiawen | ✅ Done |
-| Backend development | Auth, user modules; Prisma as ORM | Kang Jiawen | ✅ Done |
-| Database design | ER diagram, database schema | Kang Jiawen, Liu Ruixi | ✅ Done |
-| Testing & automation | Test process initialization and documentation | Liang Jiatong | ✅ Done |
-| Issue management | Issue tracker and label system | Liang Jiatong | ✅ Done |
-| Wiki editing | Wiki framework setup and maintenance | Liu Ruixi | ✅ Done |
-| Social research | SQIRO investigation and analysis | Liu Ruixi | ✅ Done |
+| User registration & login | Frontend UI and backend authentication module | Jiawen Kang | ✅ Done |
+| Frontend web design | Basic framework for user and admin interfaces | Jiawen Kang | ✅ Done |
+| Backend development | Auth, user modules; Prisma as ORM | Jiawen Kang | ✅ Done |
+| Database design | ER diagram, database schema | Jiawen Kang, Ruixi Liu | ✅ Done |
+| Testing & automation | Test process initialization and documentation | Jiatong Liang | ✅ Done |
+| Issue management | Issue tracker and label system | Jiatong Liang | ✅ Done |
+| Wiki editing | Wiki framework setup and maintenance | Ruixi Liu | ✅ Done |
+| Social research | SQIRO investigation and analysis | Ruixi Liu | ✅ Done |
 | Documentation | Belbin team role analysis, use case diagram, system flow diagram | All | ✅ Done |
-| Docker configuration | GitHub Actions Docker packaging | Kang Jiawen | ✅ Done |
+| Docker configuration | GitHub Actions Docker packaging | Jiawen Kang | ✅ Done |
 
 ### 1.3 Demonstration
 
@@ -287,7 +287,7 @@ Practices that worked well and should continue:
 
 - ✅ **Appropriate task granularity**: Issues were properly sized with clear acceptance criteria
 
-- ✅ **Effective cross-role collaboration**: Backend (Kang Jiawen), testing/process (Liang Jiatong), documentation/management (Liu Ruixi) worked smoothly together
+- ✅ **Effective cross-role collaboration**: Backend (Jiawen Kang), testing/process (Jiatong Liang), documentation/management (Ruixi Liu) worked smoothly together
 
 - ✅ **Version control discipline**: Feature branch workflow executed properly; GitHub Actions Docker packaging configured
 
@@ -300,14 +300,14 @@ Practices that worked well and should continue:
 | 🔄 **Daily standups** | Current weekly sync is too infrequent; increase to 2-3 short meetings per week (≤15 min) or use async updates |
 | 🔄 **Code review process** | PR review process was informal in Sprint 1; establish mandatory "at least 1 approval per PR" rule |
 | 🔄 **Test coverage tracking** | Automation will be added after Sprint 2 features are complete; set coverage target (suggest 60%+) |
-| 🔄 **Technical documentation sync** | Liu Ruixi to maintain technical description documents synced with Kang Jiawen's implementation |
+| 🔄 **Technical documentation sync** | Ruixi Liu to maintain technical description documents synced with Jiawen Kang's implementation |
 | 🔄 **Map API integration plan** | AutoNavi Map API key application and technical pre-study needed |
 
 #### Stop Doing (for Sprint 2)
 
 | Stop Item | Description |
 | :--- | :--- |
-| ❌ **Task over-concentration** | All backend tasks assigned to Kang Jiawen in Sprint 1; distribute more evenly in Sprint 2 |
+| ❌ **Task over-concentration** | All backend tasks assigned to Jiawen Kang in Sprint 1; distribute more evenly in Sprint 2 |
 | ❌ **Technical decision delays** | Map API now confirmed (AutoNavi); avoid similar decision拖延 |
 | ❌ **Insufficient async communication** | Increase instant communication channels for daily issues beyond sync meetings |
 
@@ -330,12 +330,12 @@ Practices that worked well and should continue:
 
 | Improvement | Specific Target | Assignee | Deadline |
 | :--- | :--- | :--- | :--- |
-| Establish code review process | Each PR requires at least 1 approval before merge | Kang Jiawen | Sprint 2 Week 1 |
-| Increase standup frequency | 2 sync meetings per week (Mon + Thu), ≤15 min each | Liu Ruixi | Start of Sprint 2 |
-| Improve automated testing | CI/CD unit test automation; 60% coverage target | Liang Jiatong | End of Sprint 2 |
-| Technical documentation sync | Liu Ruixi maintains technical docs synced with Kang Jiawen's implementation | Liu Ruixi | Throughout Sprint 2 |
-| Balance task distribution | Distribute backend tasks to avoid bottleneck on Kang Jiawen | Liu Ruixi (SM) | Sprint 2 Planning |
-| Map API integration | Complete AutoNavi Map API integration; visualize 5 locations | Kang Jiawen | Sprint 2 Week 2 |
+| Establish code review process | Each PR requires at least 1 approval before merge | Jiawen Kang | Sprint 2 Week 1 |
+| Increase standup frequency | 2 sync meetings per week (Mon + Thu), ≤15 min each | Ruixi Liu | Start of Sprint 2 |
+| Improve automated testing | CI/CD unit test automation; 60% coverage target | Jiatong Liang | End of Sprint 2 |
+| Technical documentation sync | Ruixi Liu maintains technical docs synced with Jiawen Kang's implementation | Ruixi Liu | Throughout Sprint 2 |
+| Balance task distribution | Distribute backend tasks to avoid bottleneck on Jiawen Kang | Ruixi Liu (SM) | Sprint 2 Planning |
+| Map API integration | Complete AutoNavi Map API integration; visualize 5 locations | Jiawen Kang | Sprint 2 Week 2 |
 
 ### 2.5 Team Health
 
@@ -355,7 +355,7 @@ Practices that worked well and should continue:
 
 ### 2.7 Issue Management Status
 
-Liang Jiatong continues to manage the issue tracker, including:
+Jiatong Liang continues to manage the issue tracker, including:
 - Label management (priority, type, status)
 - Milestone (Sprint) configuration
 - Bug tracking from (automated) testing
@@ -374,9 +374,9 @@ Based on Priority 2 task list, the proposed Sprint 2 goal is:
 
 | Role | Member | Primary Responsibilities (Sprint 2) |
 | :--- | :--- | :--- |
-| Scrum Master / Wiki + Tech Docs | Liu Ruixi | Facilitate meetings, technical/functional documentation, Wiki maintenance, team coordination |
-| Backend + Frontend Development | Kang Jiawen | Feature implementation (15 Priority 2 items), AutoNavi Map integration, API development |
-| Testing + Issue Management | Liang Jiatong | Testing process (automation after features complete), issue tracking, CI/CD, label/milestone management |
+| Scrum Master / Wiki + Tech Docs | Ruixi Liu | Facilitate meetings, technical/functional documentation, Wiki maintenance, team coordination |
+| Backend + Frontend Development | Jiawen Kang | Feature implementation (15 Priority 2 items), AutoNavi Map integration, API development |
+| Testing + Issue Management | Jiatong Liang | Testing process (automation after features complete), issue tracking, CI/CD, label/milestone management |
 
 ### 3.3 Technical Decisions Confirmed
 
@@ -384,7 +384,7 @@ Based on Priority 2 task list, the proposed Sprint 2 goal is:
 | :--- | :--- |
 | Map API | AutoNavi (Gaode) Map ✅ |
 | Automation testing timing | To be added after Sprint 2 main features are completed ✅ |
-| Issue management | Liang Jiatong continues as issue tracker owner ✅ |
+| Issue management | Jiatong Liang continues as issue tracker owner ✅ |
 
 ---
 
@@ -399,6 +399,6 @@ Based on Priority 2 task list, the proposed Sprint 2 goal is:
 
 ---
 
-**Document prepared by**: Liu Ruixi
-**Reviewed by**: Kang Jiawen, Liang Jiatong
+**Document prepared by**: Ruixi Liu
+**Reviewed by**: Jiawen Kang, Jiatong Liang
 **Date**: 2026/03/14
