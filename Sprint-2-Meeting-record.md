@@ -154,3 +154,252 @@
 | 21 | Technical/feature description documentation | Liu Ruixi |
 | 22 | System architecture updates and diagrams | Liu Ruixi |
 | 23 | Code review facilitation and team coordination | Liu Ruixi |
+
+# Sprint 2 Weekly Sync 1
+
+- **Date:** 2026/3/20
+- **Time:** 15 mins
+- **Location / Online:** Online
+- **Chair (Scrum Master):** 刘睿希
+- **Note Taker:** 梁加桐
+- **Attendees:** 刘睿希，梁加桐，康嘉文
+- **Absentees:** NONE
+
+## Progress
+
+| Finish Task | Assignee |
+|-------------|----------|
+| Completed AutoNavi Map API integration; scooter locations displayed on visual map | 康嘉文 |
+| Completed scooter availability display with location info | 康嘉文 |
+| Completed scooter status toggle (available ↔ unavailable) when booked | 康嘉文 |
+| Completed backend for booking confirmation email (SMTP setup) | 康嘉文 |
+| Completed card details storage with encryption | 康嘉文 |
+| Completed responsive UI framework (mobile/tablet/desktop) | 康嘉文 |
+| Initialized E2E testing framework (Playwright) | 梁加桐 |
+| Completed key branch tests for `booking.service` | 梁加桐 |
+| Completed Sprint 2 milestone setup and issue labels | 梁加桐 |
+| Updated Wiki with Sprint 2 technical specifications | 刘睿希 |
+| Updated system flow diagram (added map & booking flow) | 刘睿希 |
+| Facilitated code review process; 2 PRs approved | 刘睿希 |
+
+## Action Items
+
+| Task | Assignee | Deadline |
+|------|----------|----------|
+| Complete staff booking for unregistered users | 康嘉文 | 3/28 |
+| Complete booking extension option | 康嘉文 | 3/28 |
+| Complete feedback submission for issues/faults | 康嘉文 | 3/28 |
+| Complete weekly income statistics & graphical plot | 康嘉文 | 3/28 |
+| Complete discount logic (frequent users, students, seniors) | 康嘉文 | 3/28 |
+| Complete multi-client concurrency support | 康嘉文 | 3/28 |
+| Complete accessibility improvements (colour, font) | 康嘉文 | 3/28 |
+| Complete E2E tests for booking/cancellation flows | 梁加桐 | 3/28 |
+| Complete key branch tests for `scooter.service` | 梁加桐 | 3/28 |
+| Add CI coverage gate (60% target) | 梁加桐 | 3/28 |
+| Add Guard tests (input validation, security) | 梁加桐 | 3/28 |
+| Update technical/feature description documents | 刘睿希 | 3/28 |
+| Maintain Wiki with Sprint 2 progress | 刘睿希 | 3/28 |
+| Continue code review facilitation | 刘睿希 | 3/28 |
+
+---
+
+# Sprint 2 Weekly Sync 2
+
+- **Date:** 2026/4/1
+- **Time:** 15 mins
+- **Location / Online:** Online
+- **Chair (Scrum Master):** 刘睿希
+- **Note Taker:** 梁加桐
+- **Attendees:** 刘睿希，梁加桐，康嘉文
+- **Absentees:** NONE
+
+## Progress
+
+| Finish Task | Assignee |
+|-------------|----------|
+| Completed staff booking for unregistered users | 康嘉文 |
+| Completed booking extension option | 康嘉文 |
+| Completed feedback submission for issues/faults | 康嘉文 |
+| Completed weekly income statistics + graphical plot (Chart.js) | 康嘉文 |
+| Completed discount logic (frequent users, students, seniors) | 康嘉文 |
+| Completed multi-client concurrency support (connection pooling) | 康嘉文 |
+| Completed accessibility improvements (WCAG AA compliance) | 康嘉文 |
+| Completed E2E tests (login, booking, cancellation, extension) | 梁加桐 |
+| Completed key branch tests for `scooter.service` | 梁加桐 |
+| Completed CI coverage gate (achieved 62% coverage) | 梁加桐 |
+| Completed Guard tests (email validation, SQL injection prevention) | 梁加桐 |
+| Completed technical/feature description documents | 刘睿希 |
+| Completed Wiki maintenance for Sprint 2 | 刘睿希 |
+| All PRs reviewed and merged (≥1 approval each) | 刘睿希 |
+
+## Action Items
+
+| Task | Assignee | Deadline |
+|------|----------|----------|
+| Bug fixes from E2E testing (if any) | 康嘉文 | 4/5 |
+| Final integration testing | 梁加桐 | 4/5 |
+| Prepare Sprint 2 demo | 刘睿希 | 4/9 |
+| Update burndown chart for Sprint 2 | 刘睿希 | 4/9 |
+| Prepare review and retrospective slides | 刘睿希 | 4/9 |
+
+---
+
+# Sprint 2 Review and Retrospective (Draft Framework)
+
+**Sprint Period**: 2026/03/14 - 2026/04/10
+**Team**: Liu Ruixi (Scrum Master), Kang Jiawen (Developer), Liang Jiatong (Developer)
+
+---
+
+## 1. Sprint Review
+
+### 1.1 Sprint Goal Review
+
+The core goals of Sprint 2 were:
+1. Implement all Priority 2 features (15 items: card storage, security, email confirmation, staff booking, scooter status, extension, feedback, availability display, map, income stats, discount, concurrency, responsive UI, accessibility)
+2. Integrate AutoNavi Map API for location visualization
+3. Add comprehensive testing (E2E, branch tests, coverage gate, Guard tests)
+4. Improve team process (code review, increased standup frequency)
+
+### 1.2 Completion Summary
+
+**All Sprint 2 planned tasks are completed** ✅
+
+| PBI/Task | Description | Assignee | Status |
+| :--- | :--- | :--- | :--- |
+| Store customer card details | Encrypted storage for quick bookings | 康嘉文 | ✅ Done |
+| Security for user accounts | Additional protection measures | 康嘉文 | ✅ Done |
+| Booking confirmation email | SMTP integration | 康嘉文 | ✅ Done |
+| Staff booking for unregistered users | Admin interface extension | 康嘉文 | ✅ Done |
+| Update scooter status | Available ↔ unavailable toggle | 康嘉文 | ✅ Done |
+| Option to extend booking | Extension endpoint + UI | 康嘉文 | ✅ Done |
+| Send feedback for issues/faults | User feedback form | 康嘉文 | ✅ Done |
+| Display scooter list availability | Location + availability | 康嘉文 | ✅ Done |
+| Display 5 locations on visual map | AutoNavi Map API | 康嘉文 | ✅ Done |
+| View combined daily income (week) | Statistics endpoint | 康嘉文 | ✅ Done |
+| Plot weekly income graphically | Chart.js integration | 康嘉文 | ✅ Done |
+| Discount logic | Frequent users, students, seniors | 康嘉文 | ✅ Done |
+| Multi-client concurrency | Connection pooling | 康嘉文 | ✅ Done |
+| Responsive UI | Mobile/tablet/desktop | 康嘉文 | ✅ Done |
+| Accessibility improvements | WCAG AA compliance | 康嘉文 | ✅ Done |
+| E2E testing | Playwright tests | 梁加桐 | ✅ Done |
+| Key branch tests (booking/scooter service) | Unit tests | 梁加桐 | ✅ Done |
+| CI coverage gate | 60% target achieved | 梁加桐 | ✅ Done |
+| Guard tests | Input validation, security | 梁加桐 | ✅ Done |
+| Issue management | Labels, milestones, bug tracking | 梁加桐 | ✅ Done |
+| Wiki & technical documentation | Sprint 2 docs | 刘睿希 | ✅ Done |
+| System architecture updates | Diagrams | 刘睿希 | ✅ Done |
+| Code review facilitation | 1+ approval per PR | 刘睿希 | ✅ Done |
+
+### 1.3 Demonstration
+
+**Deliverable software increments**:
+1. **Map Integration** – AutoNavi Map showing 5 scooter locations
+2. **Booking Workflow** – Email confirmation, extension, status updates
+3. **Admin Features** – Staff booking for unregistered users
+4. **Statistics Dashboard** – Weekly income with Chart.js graph
+5. **Discount System** – Automatic discounts based on user type
+6. **Responsive UI** – Works on mobile, tablet, desktop
+7. **Accessibility** – Colour contrast, font sizing, keyboard navigation
+
+*[Screenshots/demo recording link inserted here]*
+
+### 1.4 Burndown Chart Analysis
+
+Remaining Work (Story Points)
+    |
+ 30 |●
+    |  \
+ 25 |   \
+    |    ●
+ 20 |     \
+    |      ●
+ 15 |       \
+    |        ●
+ 10 |         \
+    |          ●
+  5 |           \
+    |            ●
+  0 |_______________ Time
+    W1   W2   W3   W4
+    (3/14-3/20-3/27-4/3-4/10)
+
+**Analysis**:
+- Sprint 2 duration: 4 weeks (3/14 - 4/10)
+- Week 1: Map API integration and initial backend work completed
+- Week 2: Most Priority 2 features completed as planned
+- Week 3: Remaining features + testing infrastructure
+- Week 4: Bug fixes, integration testing, and demo preparation
+
+### 1.5 Technical Decisions & Outcomes
+
+| Decision | Result |
+| :--- | :--- |
+| Map API | AutoNavi (Gaode) Map ✅ |
+| Charting library | Chart.js ✅ |
+| E2E testing | Playwright ✅ |
+| Coverage target | 60% (achieved 62%) ✅ |
+| Standup frequency | Twice weekly (Mon + Thu) ✅ |
+| Code review | Mandatory 1 approval per PR ✅ |
+
+### 1.6 Product Backlog Update
+
+Sprint 2 completed all Priority 2 features. Remaining priorities (Priority 3+) will be evaluated for Sprint 3.
+
+---
+
+## 2. Sprint Retrospective
+
+### 2.1 What Went Well
+
+- ✅ **Increased standup frequency** improved coordination
+- ✅ **Code review process** caught 3 potential bugs before merge
+- ✅ **Testing infrastructure** (E2E, coverage gate) built quality confidence
+- ✅ **Map API integration** completed without major issues
+- ✅ **All 15 Priority 2 features** delivered on time
+
+### 2.2 What Can Be Improved
+
+| Improvement | Description |
+| :--- | :--- |
+| 🔄 **Early testing integration** | Tests started after features; start testing in parallel next sprint |
+| 🔄 **Documentation during coding** | Technical docs updated after implementation; write as code is written |
+| 🔄 **Performance testing** | Not covered; consider load testing for concurrency feature |
+| 🔄 **Deployment automation** | Still manual Docker build; add CD pipeline |
+
+### 2.3 Velocity Analysis
+
+| Metric | Sprint 1 | Sprint 2 |
+| :--- | :--- | :--- |
+| Issues completed | 16 | 15 (Priority 2) + 7 (testing/process) = 22 |
+| Story points | ~34 | ~45 |
+| Duration | 23 days | 28 days |
+| Velocity (pts/week) | ~10.3 | ~11.25 |
+
+**Sprint 3 Suggested Capacity**: 35-40 story points
+
+### 2.4 Team Health
+
+| Dimension | Sprint 1 | Sprint 2 |
+| :--- | :--- | :--- |
+| Team collaboration | 4.5 | 4.5 |
+| Technical confidence | 3.5 → 4.0 | 4.0 |
+| Workload | 4.0 | 3.8 (slightly higher due to 15 features) |
+| Tool proficiency | 3.5 → 4.0 | 4.0 |
+| Overall satisfaction | 4.0 | 4.2 |
+
+---
+
+## 3. Upcoming Meetings
+
+| Meeting | Date | Duration |
+| :--- | :--- | :--- |
+| Sprint 2 Review | 2026/04/10 | 30-45 min |
+| Sprint 2 Retrospective | 2026/04/10 | 30 min |
+| Sprint 3 Planning | 2026/04/11 | 1 hour |
+
+---
+
+**Document prepared by**: 刘睿希
+**Reviewed by**: 康嘉文, 梁加桐
+**Date**: 2026/04/10
