@@ -208,6 +208,7 @@ The core goals of Sprint 1 were:
 *[Screenshots/demo recording link inserted here]*
 
 ### 1.4 Burndown Chart Analysis
+```markdown
 Remaining Work (Story Points)
     | 
  25 |●
@@ -222,7 +223,7 @@ Remaining Work (Story Points)
     |             ●
   0 |___________________ Time
      W1    W2    W3    W4
-
+```
 
 **Analysis**:
 - Sprint 1 duration: approximately 3.5 weeks (2/20 - 3/14)
