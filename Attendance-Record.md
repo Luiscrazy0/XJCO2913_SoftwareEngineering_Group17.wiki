@@ -1,9 +1,4 @@
 
-
-以下是补全后的完整 Sprint 1 和 Sprint 2 会议记录，成员名已改为英文，并统一格式：
-
----
-
 # Sprint 1
 
 | Date | Meeting | Present | Absent |
