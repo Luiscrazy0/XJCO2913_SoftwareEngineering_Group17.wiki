@@ -125,7 +125,7 @@
 | 7 | Update meeting records and action items after each sync |
 | 8 | Ensure responsive UI and accessibility requirements are properly documented in Wiki |
 
-- **Next meeting time**: [To be filled]
+- **Next meeting time**: 3/20
 
 ## Action Items Summary
 
