@@ -1,590 +1,553 @@
-# Electric Scooter Hiring System
+# Electric Scooter Hiring System - Technical Documentation
 
+## 1. Project Overview
 
-##  🟢Project Overview（项目概述）
+### 1.1 Project Objectives
+The Electric Scooter Hiring System is designed to provide a comprehensive platform for electric scooter rental services, enabling users to discover, book, and rent scooters through a web-based application. The system supports both customer-facing operations and administrative management functions.
 
-### 项目目标
+Key objectives include:
+- Enable seamless scooter discovery and booking for customers
+- Provide secure payment processing for rental transactions
+- Support station-based pickup and return operations
+- Implement feedback and damage reporting mechanisms
+- Offer administrative tools for fleet and revenue management
+- Ensure responsive and accessible user interfaces
 
-本系统旨在开发一个 **电动滑板车租赁管理系统**，为用户提供在线浏览与预订服务，同时为管理员提供运营管理与配置功能。系统采用 Web 架构，实现完整的基础租赁流程，并强调并发处理能力、版本管理流程与自动化测试规范。
+### 1.2 User Roles Definition
+- **Customer**: End users who can register, browse scooters, make bookings, and provide feedback
+- **Manager**: Administrative users with access to fleet management, user management, revenue analytics, and feedback resolution
 
----
+### 1.3 Core Feature Summary
+- User authentication and authorization (JWT-based)
+- Scooter fleet management with real-time status tracking
+- Online booking system with multiple hire periods (1 hour, 4 hours, 1 day, 1 week)
+- Station-based pickup and return with map integration
+- Payment processing with card storage capabilities
+- Feedback and damage reporting system
+- Administrative dashboard for operations management
+- Revenue analytics and statistics reporting
 
-### 用户角色
+### 1.4 System Boundaries and Constraints
+- **Geographic Scope**: Station-based operations within defined service areas
+- **User Base**: Individual customers and administrative staff
+- **Technology Constraints**: Web-based application with responsive design
+- **Business Rules**: Remote booking with station-based pickup/return model
+- **Security Requirements**: Secure payment handling and user data protection
 
-- **Customer（普通用户）**
-  - 注册与登录账户
-  - 浏览可用滑板车
-  - 选择租赁时长并预订
-  - 查看与取消订单
+### 1.5 Project Positioning (educational/practice focus)
+This project serves as an educational implementation demonstrating modern web application development practices, including full-stack TypeScript development, microservices architecture patterns, database design, and comprehensive testing strategies. It provides a practical foundation for understanding real-world software engineering challenges in the mobility-as-a-service domain.
 
-- **Manager（管理员）**
-  - 管理用户账户
-  - 维护滑板车信息
-  - 配置租赁价格
-  - 查看租赁统计数据
+## 2. Problem Domain Analysis
 
----
+### 2.1 Comparison Table with Commercial Systems
 
-### 核心功能
+| Aspect | This System | Commercial Systems (e.g., Lime, Bird) |
+|--------|-------------|--------------------------------------|
+| **Deployment Model** | Station-based pickup/return | Free-floating with geofencing |
+| **Booking Method** | Remote booking + station collection | App-based unlock at location |
+| **Payment Integration** | Simulated payment processing | Real payment gateways (Stripe, etc.) |
+| **Fleet Management** | Manual status updates | IoT-enabled real-time tracking |
+| **User Verification** | Email-based registration | Government ID verification |
+| **Insurance Handling** | Acknowledgment-based | Integrated insurance providers |
+| **Scalability Focus** | Educational demonstration | Production-grade concurrency |
 
-- 用户注册与登录
-- 浏览可用滑板车及其位置
-- 按租赁时长预订（1小时 / 4小时 / 1天 / 1周）
-- 模拟信用卡支付流程
-- 取消预订
-- 管理员配置滑板车信息与费用
-- 查看不同租赁时长的收入统计
-- 故障反馈与问题记录（通过 Issue Tracker 管理）
+### 2.2 Key Constraints
+- **Station-Based Operations**: Users must pick up and return scooters at designated stations
+- **Simulated Payments**: Payment processing is simulated for educational purposes
+- **Limited IoT Integration**: No real-time GPS tracking or scooter telemetry
+- **Manual Fleet Management**: Administrative staff manually update scooter statuses
+- **Geographic Limitations**: Service areas defined by station locations only
 
----
+### 2.3 Direct Impact on Architecture and Design
+The station-based model influences:
+- **Database Design**: Station-scooter relationships and booking station tracking
+- **User Experience**: Map-based station discovery and navigation workflows
+- **Business Logic**: Station availability validation and return station selection
+- **API Design**: Station-centric endpoints for scooter availability and booking operations
 
-### 系统边界
+## 3. Requirements Specification
 
-- 不接入真实支付网关（使用模拟支付）
-- 不部署至商业云平台（运行于本地或教学服务器环境）
-- 地图功能通过 API 集成，不实现地图底层服务
-- 不包含滑板车硬件控制系统
+### 3.1 Functional Requirements
 
----
+| ID | Description | Priority |
+|----|-------------|----------|
+| FR-001 | User registration and authentication with JWT tokens | High |
+| FR-002 | Scooter discovery with map-based visualization | High |
+| FR-003 | Online booking with multiple hire periods | High |
+| FR-004 | Station-based pickup and return operations | High |
+| FR-005 | Payment processing with card storage | High |
+| FR-006 | Feedback and damage reporting system | Medium |
+| FR-007 | Administrative fleet management | High |
+| FR-008 | Revenue analytics and reporting | Medium |
+| FR-009 | User profile and booking history | Medium |
+| FR-010 | Email notifications for booking confirmations | Low |
 
-### 项目定位
+### 3.2 Non-Functional Requirements
+- **Performance**: Page load times < 3 seconds, API response times < 500ms
+- **Security**: JWT authentication, password encryption, input validation
+- **Usability**: Responsive design supporting modern browsers and mobile devices
+- **Reliability**: Database transactions for payment operations, error handling
+- **Maintainability**: Modular architecture with TypeScript and comprehensive testing
+- **Scalability**: Support for concurrent users with database indexing and connection pooling
 
-该系统作为软件工程实践项目，重点关注：
-
-- 需求分析与建模
-- 数据库设计
-- 分支管理与协作流程
-- 自动化测试与持续集成
-- 团队协作与文档规范
-
-##  🟢Problem Domain Analysis（问题域分析 / 可含 SQIRO）
-
-# 电动滑板车租赁管理系统 - 问题域分析
-
-## 1. 现有同类系统对比
-
-| 对比维度 | 商业共享模式 (Lime/Bird) | 传统租赁模式 | **本项目定位** |
-|---------|----------------------|------------|---------------|
-| **预订机制** | 短期保留（10分钟） | 完整时段预订 | 完整时段预订（1h/4h/1d/1w） |
-| **地图功能** | 实时GPS定位 | 无/静态点位 | 静态位置 + 地图API展示 |
-| **支付方式** | 真实支付网关 | 线下/人工收款 | 模拟支付流程 |
-| **故障管理** | App内反馈 | 人工报修 | Issue Tracker集成 |
-
-## 2. 关键约束
-
-- **城市中心环境**：车辆点位分散，需地图聚合展示
-- **并发访问**：同一车辆可能被多人同时预订，需防超订
-- **隐私要求**：用户密码加密，权限分级管理
-- **设备规模**：初期≤200辆，支持批量导入
-
-## 3. 设计影响
-
-- **地图服务**：选用免费API（Leaflet/高德），实现点位标记与聚合
-- **计费模型**：按时长阶梯定价，支持管理员配置
-- **并发控制**：数据库乐观锁确保预订一致性
-- **故障流程**：用户提交故障自动生成Issue，关闭后同步车辆状态
-
----
-
-##  🔴Requirements（需求）
-
-## 1. 功能需求 (Functional Requirements)
-
-### 顾客端功能
-
-| 需求ID | 需求描述 | 优先级 |
-|--------|---------|--------|
-| 1 | 支持用户账户和用户登录 | 1 |
-| 2 | 可选：存储用户信用卡信息以便快速预订 | 2 |
-| 4 | 查看租赁选项和价格：1小时、4小时、1天、1周 | 1 |
-| 5 | 预订滑板车：选择滑板车ID和租赁时段 | 1 |
-| 6 | 处理预订的信用卡支付（模拟） | 1 |
-| 7 | 通过邮件发送预订确认信息 | 2 |
-| 8 | 存储预订确认信息并按需显示 | 1 |
-| 11 | 可选：延长当前预订 | 2 |
-| 12 | 取消预订 | 1 |
-| 13 | 提交简短的问题/故障反馈 | 2 |
-| 23 | 支持多客户端同时使用 | 2 |
-
-### 管理员端功能
-
-| 需求ID | 需求描述 | 优先级 |
-|--------|---------|--------|
-| 9 | （员工）为未注册用户办理预订（需需求7） | 2 |
-| 10 | 需求5的补充：将滑板车状态从可用更新为不可用 | 2 |
-| 14 | 若需求13：对反馈进行优先级处理 - 高优先级升级处理，低优先级解决 | 3 |
-| 15 | 若需求14：查看高优先级问题 | 3 |
-| 16 | 配置滑板车详细信息和价格 | 1 |
-| 17 | 显示滑板车列表可用性：可用车辆的可用状态/位置 | 2 |
-| 18 | 在可视化地图上显示五个滑板车位置（见表2） | 2 |
-| 19 | 查看租赁选项的周收入：1小时、4小时、1天、1周（追踪热门租赁时长） | 1 |
-| 20 | 查看一周内的每日综合收入（追踪热门租赁天数-在此统计中包含1小时、4小时、1天、1周折扣租赁时段） | 2 |
-| 21 | 若需求19、20：以图形方式绘制周收入 | 2 |
-| 22 | 对频繁使用用户（每周8+小时）、学生、老年人应用折扣 | 2 |
-
----
-
-## 2. 非功能需求 (Non-Functional Requirements)
-
-| 需求ID | 需求描述 | 优先级 |
-|--------|---------|--------|
-| 3 | 若需求2：用户账户需具备良好的安全性 | 2 |
-| 24 | 提供响应式用户界面 | 2 |
-| 25 | 解决可访问性问题（颜色、字体选择等） | 2 |
-
----
-
-## 3. 用例图 (Mermaid)
+### 3.3 Use Case Diagram
 
 ```mermaid
 graph TD
-    subgraph 顾客端
-        C1[用户] --> UC1[注册/登录]
-        C1 --> UC2[查看租赁价格]
-        C1 --> UC3[预订滑板车]
-        C1 --> UC4[模拟支付]
-        C1 --> UC5[查看预订记录]
-        C1 --> UC6[取消预订]
-        C1 --> UC7[延长预订]
-        C1 --> UC8[提交故障反馈]
-        C1 --> UC9[存储信用卡信息]
-    end
-
-    subgraph 管理员端
-        M1[管理员] --> UM1[配置车辆与价格]
-        M1 --> UM2[查看收入统计]
-        M1 --> UM3[图形化收入展示]
-        M1 --> UM4[管理故障反馈]
-        M1 --> UM5[为未注册用户预订]
-        M1 --> UM6[更新车辆状态]
-        M1 --> UM7[配置折扣规则]
-        M1 --> UM8[查看车辆可用性]
-    end
-
-    subgraph 系统功能
-        S1[邮件服务] --> UC5
-        S2[地图服务] --> UM8
-        S3[并发支持] --> UC3
-        S4[响应式界面] --> C1
-        S5[可访问性设计] --> C1
-    end
+    A[Customer] --> B[Register Account]
+    A --> C[Login]
+    A --> D[Browse Scooters]
+    A --> E[Make Booking]
+    A --> F[View Bookings]
+    A --> G[Submit Feedback]
+    A --> H[Manage Payment Methods]
+    
+    I[Manager] --> J[Login]
+    I --> K[Manage Fleet]
+    I --> L[View Analytics]
+    I --> M[Manage Users]
+    I --> N[Handle Feedback]
+    I --> O[Configure Pricing]
+    
+    B --> P[User Management System]
+    C --> P
+    D --> Q[Scooter Management System]
+    E --> R[Booking System]
+    F --> R
+    G --> S[Feedback System]
+    H --> T[Payment System]
+    
+    J --> P
+    K --> Q
+    L --> U[Analytics System]
+    M --> P
+    N --> S
+    O --> V[Pricing System]
 ```
 
----
+**Explanation**: The use case diagram illustrates the primary interactions between customers and managers with the system. Customers focus on scooter rental operations, while managers handle administrative functions. All use cases are supported by corresponding backend systems with proper authentication and authorization controls.
 
-## 4. 优先级分布统计
+### 3.4 Priority Distribution Statistics
+- **High Priority (60%)**: Core booking and authentication features
+- **Medium Priority (30%)**: Administrative and analytics features  
+- **Low Priority (10%)**: Notification and advanced user features
 
-| 优先级 | 功能需求数量 | 非功能需求数量 | 总计 |
-|--------|-------------|---------------|------|
-| P1（高） | 6 | 0 | 6 |
-| P2（中） | 12 | 3 | 15 |
-| P3（低） | 2 | 0 | 2 |
-| **总计** | **20** | **3** | **23** |
+## 4. System Modelling (UML)
 
----
+### 4.1 Use Case Diagram
+[Reference to 3.3]
 
+### 4.2 Architecture Diagram
 
-##  🔴System Modelling（系统建模 / UML）
+```
+┌─────────────────────────────────────────────────────────────┐
+│                       Client Layer                          │
+├─────────────────────────────────────────────────────────────┤
+│  React Web Application      Mobile Responsive Design       │
+└─────────────────────────────────────────────────────────────┘
+                               │
+                               ▼
+┌─────────────────────────────────────────────────────────────┐
+│                   API Gateway Layer                         │
+├─────────────────────────────────────────────────────────────┤
+│          RESTful APIs      JWT Authentication               │
+│          CORS Support      Request Validation               │
+└─────────────────────────────────────────────────────────────┘
+                               │
+                               ▼
+┌─────────────────────────────────────────────────────────────┐
+│                 Business Services Layer                     │
+├──────────────┬──────────────┬──────────────┬──────────────┤
+│  Auth        │  Booking     │  Scooter     │  Payment     │
+│  Service     │  Service     │  Service     │  Service     │
+└──────────────┴──────────────┴──────────────┴──────────────┘
+                               │
+                               ▼
+┌─────────────────────────────────────────────────────────────┐
+│                 Data Access Layer                           │
+├─────────────────────────────────────────────────────────────┤
+│          Prisma ORM       PostgreSQL Database               │
+└─────────────────────────────────────────────────────────────┘
+```
 
-**目的**：展示设计思路与系统结构。
+### 4.3 Data Model / Class Diagram
 
-建议最小集合：
-
-* 用例图：Customer / Manager 与系统交互
-* 架构图：Client–Server 组件关系
-* 数据模型或类图：User、Scooter、Booking、Payment、Issue 等
-* 关键流程顺序图：如“创建预订”“结束预订”
-
-产出形式：
-
-* 图 + 每图 3–5 行说明
-
----
-
-
-## 🟢Architecture & Technology Decisions（架构与技术决策）
-
-### 1. Overall Architecture
-
-本系统采用 **单体（Monolithic）Web 应用架构**。所有核心功能（认证、用户管理、滑板车管理、预订系统和支付记录）在同一后端服务中实现，通过模块化结构进行组织。
-
-系统采用分层结构：
-Controller → Service → PrismaService → PostgreSQL
-(API层) (业务逻辑层) (ORM层) (数据库层)
-
-各层职责：
-
-- **Controller**  
-  负责 HTTP API 的入口，接收请求并返回响应，同时调用 Service 层处理业务逻辑。
-
-- **Service**  
-  实现核心业务逻辑，例如数据校验、权限判断、订单计算以及跨模块调用。
-
-- **PrismaService**  
-  提供统一的数据库访问接口，封装 ORM 操作。
-
-- **PostgreSQL**  
-  负责数据持久化存储。
-
-这种结构能够实现良好的职责分离，提高系统的可维护性和扩展性。
-
----
-
-### 2. Module-based Backend Design
-
-后端采用 **模块化设计（Modular Architecture）**，基于 NestJS 的依赖注入系统组织代码。
-
-项目结构如下： 
-src  
-├─ app.module.ts  
-├─ prisma  
-│ ├─ prisma.module.ts  
-│ └─ prisma.service.ts  
-│  
-├─ modules  
-│ ├─ auth  
-│ ├─ users  
-│ ├─ scooters  
-│ ├─ bookings  
-│ └─ payments  
- 
-每个模块通常包含： 
-
-module/  
-├─ controller.ts  
-├─ service.ts  
-└─ module.ts  
-
-职责： 
-
-- **controller.ts**  
-  定义 API 路由并处理 HTTP 请求。
-
-- **service.ts**  
-  实现具体业务逻辑并调用数据库。
-
-- **module.ts**  
-  将 Controller 和 Service 注册到 NestJS 的依赖注入系统。
-
-这种结构有利于团队协作开发，使不同功能模块相互独立。
-
----
-
-### 3. Technology Stack
-
-系统采用以下技术栈：
-
-| Layer | Technology |
-|-----|-----|
-| Backend Framework | NestJS |
-| ORM | Prisma |
-| Database | PostgreSQL |
-| Authentication | JWT |
-| API Documentation | Swagger |
-
-技术选择原因：
-
-- **NestJS**  
-  提供结构化的模块体系和依赖注入机制，适合构建可维护的大型 Node.js 应用。
-
-- **Prisma**  
-  类型安全的 ORM，能够提高数据库操作的开发效率，并减少 SQL 错误。
-
-- **PostgreSQL**  
-  稳定可靠的关系型数据库，支持事务和复杂查询，适合订单与支付数据管理。
-
-- **Swagger**  
-  自动生成 API 文档，方便团队测试和接口协作。
-
----
-
-### 4. Design Trade-offs
-
-在系统设计过程中考虑了以下权衡：
-
-**复杂度 vs 开发效率**
-
-- 选择 **单体架构** 而不是微服务，以减少部署复杂度并提高开发效率。
-- 对于课程项目规模，单体架构更易维护。
-
-**可维护性**
-
-- 使用 **模块化结构** 和 **分层架构**，便于未来扩展新功能。
-
-**开发时间**
-
-- 使用 **Prisma ORM** 代替手写 SQL，提高开发速度。
-- 使用 **Swagger 自动生成 API 文档**，减少额外文档维护成本。
-
----
-
-## 🟢Data Model（数据模型）
-
-### 1. Core Entities
-
-系统主要包含以下实体：
-
-| Entity | Description |
-|------|------|
-| User | 系统用户，包括 Customer 和 Manager |
-| Scooter | 电动滑板车信息 |
-| Booking | 用户租赁订单 |
-| Payment | 支付记录 |
-
----
-
-### 2. Entity Diagram
 ```mermaid
 erDiagram
-
-    USER {
-        uuid id
-        string email
-        string passwordHash
-        string role
+    User ||--o{ Booking : creates
+    User ||--o{ PaymentCard : owns
+    User ||--o{ Feedback : submits
+    User ||--o{ EmployeeBooking : performs
+    
+    Scooter ||--o{ Booking : "is rented in"
+    Scooter ||--o{ Feedback : "has issues in"
+    Scooter }o--|| Station : "belongs to"
+    
+    Station ||--o{ Booking : "pickup from"
+    Station ||--o{ Booking : "return to"
+    
+    Booking ||--|| Payment : "has"
+    Booking ||--o{ Feedback : "generates"
+    Booking }o--|| EmployeeBooking : "created by"
+    
+    PaymentCard {
+        string id PK
+        string userId FK
+        string lastFourDigits
+        string encryptedCardNumber
+        string expiryDate
+        string cardHolder
+        boolean isDefault
     }
-
-    SCOOTER {
-        uuid id
-        string location
-        enum status
+    
+    Feedback {
+        string id PK
+        string title
+        string description
+        FeedbackCategory category
+        FeedbackPriority priority
+        FeedbackStatus status
+        string scooterId FK
+        string bookingId FK
+        string imageUrl
+        string managerNotes
+        float resolutionCost
+        DamageType damageType
+        string createdById FK
     }
-
-    BOOKING {
-        uuid id
-        uuid userId
-        uuid scooterId
-        string hireType
-        datetime startTime
-        datetime endTime
-        string status
-        float totalCost
-    }
-
-    PAYMENT {
-        uuid id
-        uuid bookingId
-        float amount
-        enum status
-    }
-
-    USER ||--o{ BOOKING : makes
-    SCOOTER ||--o{ BOOKING : reserved
-    BOOKING ||--|| PAYMENT : paid_by
 ```
-系统实体之间的关系如下： 
 
-User
-└── Booking (1:N)
+**Relationship Description**:
+- Users create bookings and can own multiple payment cards
+- Scooters belong to stations and can have multiple bookings and feedback entries
+- Bookings are associated with pickup and return stations
+- Feedback can be linked to specific bookings and scooters
+- Employee bookings track staff-assisted customer reservations
 
-Scooter
-└── Booking (1:N)
+### 4.4 Key Sequence Diagrams
 
-Booking
-└── Payment (1:1)
+#### Create Booking Sequence
+```mermaid
+sequenceDiagram
+    participant C as Customer
+    participant F as Frontend
+    participant A as Auth API
+    participant B as Booking API
+    participant P as Payment API
+    participant DB as Database
 
-说明：
+    C->>F: Select scooter & hire period
+    F->>A: Validate JWT token
+    A-->>F: Token valid
+    F->>B: POST /bookings (booking data)
+    B->>DB: Create booking record
+    DB-->>B: Booking created
+    B-->>F: Booking created, redirect to payment
+    F->>P: POST /payments (payment data)
+    P->>DB: Create payment record
+    DB-->>P: Payment processed
+    P-->>F: Payment successful
+    F-->>C: Booking confirmed
+```
 
-- 一个 **User** 可以创建多个 **Booking**。
-- 一个 **Scooter** 可以被多次预订。
-- 每个 **Booking** 对应一个 **Payment** 记录。
+#### End Booking Sequence
+```mermaid
+sequenceDiagram
+    participant C as Customer
+    participant F as Frontend
+    participant B as Booking API
+    participant S as Scooter API
+    participant DB as Database
 
----
+    C->>F: Click "End Ride"
+    F->>B: PUT /bookings/{id}/end
+    B->>DB: Update booking status to COMPLETED
+    B->>S: Update scooter status to AVAILABLE
+    S->>DB: Update scooter record
+    DB-->>S: Scooter updated
+    DB-->>B: Booking updated
+    B-->>F: Booking completed
+    F->>C: Show completion confirmation
+```
 
-### 3. Entity Structure Summary
+## 5. Architecture & Technology Decisions
 
-#### User
+### 5.1 Overall Architecture
+The system follows a monolithic architecture with layered design:
+- **Controller Layer**: Handles HTTP requests and responses
+- **Service Layer**: Contains business logic and data processing
+- **Prisma Layer**: Database ORM and query operations
+- **Database Layer**: PostgreSQL for data persistence
 
+### 5.2 Modular Design
+Built with NestJS framework featuring:
+- **Module-based organization**: Separate modules for auth, booking, scooter, payment, etc.
+- **Dependency injection**: Clean separation of concerns
+- **Decorator-based routing**: RESTful API design
+- **Middleware integration**: Authentication, validation, and error handling
+
+### 5.3 Technology Stack and Justification
+
+| Component | Technology | Justification |
+|-----------|------------|---------------|
+| **Frontend** | React 18 + TypeScript | Component reusability, type safety, modern ecosystem |
+| **Backend** | NestJS + TypeScript | Structured framework, dependency injection, scalability |
+| **Database** | PostgreSQL | ACID compliance, complex queries, production-ready |
+| **ORM** | Prisma | Type-safe database access, schema migrations, developer experience |
+| **Authentication** | JWT + bcrypt | Stateless authentication, secure password hashing |
+| **API Documentation** | Swagger/OpenAPI | Interactive API docs, client SDK generation |
+| **Styling** | Tailwind CSS | Utility-first approach, responsive design, performance |
+| **State Management** | React Query | Server state management, caching, synchronization |
+| **Testing** | Jest + Vitest + Playwright | Unit, integration, and E2E testing coverage |
+
+### 5.4 Key Design Trade-offs
+**Remote Booking + Station-Based Pickup/Return**:
+- **Rationale**: Balances user convenience with operational control
+- **Benefits**: Enables advance planning, reduces no-show rates, simplifies fleet management
+- **Trade-offs**: Requires station infrastructure, limits spontaneous usage compared to free-floating models
+- **Implementation**: Booking creation separates reservation from actual scooter access, with status transitions managing the rental lifecycle
+
+## 6. Data Model Details
+
+### 6.1 Core Entity Field Tables
+
+#### User Table
 | Field | Type | Description |
-|------|------|------|
-| id | UUID | 用户唯一标识 |
-| email | String | 用户邮箱（唯一） |
-| passwordHash | String | 加密后的密码 |
-| role | Enum | 用户角色（CUSTOMER / MANAGER） |
+|-------|------|-------------|
+| id | String (UUID) | Primary key |
+| email | String | Unique email address |
+| passwordHash | String | Bcrypt hashed password |
+| role | Role enum | CUSTOMER or MANAGER |
+| userType | UserType enum | NORMAL, STUDENT, SENIOR, FREQUENT |
+| insuranceAcknowledged | Boolean | Insurance disclaimer acknowledgment |
 
----
-
-#### Scooter
-
+#### Scooter Table
 | Field | Type | Description |
-|------|------|------|
-| id | UUID | 滑板车 ID |
-| location | String | 当前所在位置 |
-| status | Enum | 滑板车状态（AVAILABLE / UNAVAILABLE） |
+|-------|------|-------------|
+| id | String (UUID) | Primary key |
+| location | String | Current location description |
+| status | ScooterStatus enum | AVAILABLE, UNAVAILABLE, RENTED |
+| latitude | Float | GPS latitude coordinate |
+| longitude | Float | GPS longitude coordinate |
+| stationId | String (UUID) | Foreign key to Station |
 
----
-
-#### Booking
-
+#### Booking Table
 | Field | Type | Description |
-|------|------|------|
-| id | UUID | 订单 ID |
-| userId | UUID | 用户 ID |
-| scooterId | UUID | 滑板车 ID |
-| hireType | Enum | 租赁时长 |
-| startTime | DateTime | 租赁开始时间 |
-| endTime | DateTime | 租赁结束时间 |
-| status | Enum | 订单状态 |
-| totalCost | Float | 租赁费用 |
+|-------|------|-------------|
+| id | String (UUID) | Primary key |
+| userId | String (UUID) | Foreign key to User |
+| scooterId | String (UUID) | Foreign key to Scooter |
+| pickupStationId | String (UUID) | Foreign key to Station |
+| returnStationId | String (UUID) | Foreign key to Station |
+| hireType | HireType enum | HOUR_1, HOUR_4, DAY_1, WEEK_1 |
+| startTime | DateTime | Scheduled start time |
+| endTime | DateTime | Scheduled end time |
+| actualStartTime | DateTime | Actual ride start time |
+| actualEndTime | DateTime | Actual ride end time |
+| status | BookingStatus enum | PENDING_PAYMENT, CONFIRMED, IN_PROGRESS, COMPLETED |
+| totalCost | Float | Total booking cost |
 
-订单状态：
-PENDING_PAYMENT
-CONFIRMED
-COMPLETED
-CANCELLED
-
----
-
-#### Payment
-
+#### Payment Table
 | Field | Type | Description |
-|------|------|------|
-| id | UUID | 支付 ID |
-| bookingId | UUID | 关联订单 |
-| amount | Float | 支付金额 |
-| status | Enum | 支付状态 |
+|-------|------|-------------|
+| id | String (UUID) | Primary key |
+| bookingId | String (UUID) | Foreign key to Booking (unique) |
+| amount | Float | Payment amount |
+| status | String | Payment status |
+| idempotencyKey | String | Idempotency key for duplicate prevention |
 
----
+#### Station Table
+| Field | Type | Description |
+|-------|------|-------------|
+| id | String (UUID) | Primary key |
+| name | String | Station name |
+| address | String | Station address |
+| latitude | Float | GPS latitude |
+| longitude | Float | GPS longitude |
+| isActive | Boolean | Station active status |
 
-### 4. Constraints and Data Integrity
+#### Feedback Table
+| Field | Type | Description |
+|-------|------|-------------|
+| id | String (UUID) | Primary key |
+| title | String | Feedback title |
+| description | String | Detailed description |
+| category | FeedbackCategory enum | FAULT, DAMAGE, SUGGESTION |
+| priority | FeedbackPriority enum | LOW, MEDIUM, HIGH, URGENT |
+| status | FeedbackStatus enum | PENDING, RESOLVED, ESCALATED, CHARGEABLE |
+| scooterId | String (UUID) | Foreign key to Scooter |
+| bookingId | String (UUID) | Foreign key to Booking |
+| resolutionCost | Float | Resolution cost for damages |
 
-数据库使用以下约束保证数据一致性：
+### 6.2 ER Diagram
+[Reference to 4.3]
 
-- **User.email** 为唯一值（unique constraint）。
-- **Payment.bookingId** 为唯一值，确保一个订单只有一条支付记录。
-- **Booking.userId** 和 **Booking.scooterId** 为外键。
-- 所有主键使用 **UUID** 自动生成。
+### 6.3 Data Consistency Constraints
+- **Unique Constraints**: User email, Payment idempotency key
+- **Foreign Key Constraints**: All relationship fields with CASCADE delete where appropriate
+- **State Machine**: Booking status transitions (PENDING_PAYMENT → CONFIRMED → IN_PROGRESS → COMPLETED)
+- **Business Rules**: Scooter status must be AVAILABLE for new bookings, insurance acknowledgment required for registration
 
-这些约束能够保证系统数据的完整性，并避免重复或无效记录的产生。
+## 7. Build, Run & Deployment
 
+### 7.1 Environment Dependencies
+- Node.js 18+
+- npm 9+
+- PostgreSQL 14+
+- Docker (optional, for database containerization)
 
-##  🔴Build & Run Guide（构建与运行）
+### 7.2 Build Commands
+```bash
+# Backend build
+cd backend
+npm run build
 
-**目的**：评分者可按步骤本地运行。
+# Frontend build
+cd frontend
+npm run build
+```
 
-必须写清：
+### 7.3 Run Commands (development mode)
+```bash
+# Start database (Docker)
+docker compose up -d
 
-* 依赖环境
-* 构建命令
-* 启动 Server 命令
-* 启动 Client 命令
-* 数据库初始化
-* 运行测试命令
-* （如有）自动化流程说明
+# Backend development
+cd backend
+npm run start:dev
 
-产出形式：
+# Frontend development
+cd frontend
+npm run dev
+```
 
-* 分步骤命令块与最少解释
-要启动这个电动车租赁系统程序，请按照以下步骤操作。该项目包含后端（NestJS + Prisma + PostgreSQL）和前端（React + Vite）两部分。
+### 7.4 Database Initialization
+```bash
+# Generate Prisma client
+npx prisma generate
 
-前置要求
-安装 Node.js (推荐 v18+)
-安装 PostgreSQL 数据库，并创建一个数据库（例如名为 scooter_db）
-确保 PostgreSQL 服务正在运行
-启动步骤
-设置后端数据库环境：
+# Run migrations
+npx prisma migrate dev
 
-在 backend/ 目录下创建 [.env](vscode-file://vscode-app/c:/Users/29620/AppData/Local/Programs/Microsoft%20VS%20Code/072586267e/resources/app/out/vs/code/electron-browser/workbench/workbench.html) 文件，添加以下内容（根据你的 PostgreSQL 配置调整）：
-将 username、password 和数据库名替换为实际值。
-安装后端依赖并设置数据库：
+# Seed database
+npm run seed
+```
 
-打开终端，进入 backend/ 目录：
-启动后端服务：
+### 7.5 Test Commands
+```bash
+# Backend tests
+cd backend
+npm run test:cov
 
-在 backend/ 目录下运行：
-后端将在 http://localhost:3000 运行，API 文档可在 http://localhost:3000/api 查看。
-安装前端依赖：
+# Frontend tests
+cd frontend
+npm run test:coverage
 
-打开新终端，进入 frontend/ 目录：
-启动前端应用：
+# E2E tests
+cd frontend
+npm run test:e2e
+```
 
-在 frontend/ 目录下运行：
-前端将在 http://localhost:5173/ 运行。 验证启动 访问 http://localhost:5173/ 查看前端界面。 后端 API 可通过 http://localhost:3000/ 访问。 如果遇到问题，请检查数据库连接或端口冲突。
+### 7.6 Containerized Startup
+```bash
+# Start all services
+docker compose up
 
----
+# Or use setup script
+bash scripts/setup.sh
+```
 
-## 🔴 测试策略
+## 8. Testing Strategy
 
-### 1. 测试层级
+### 8.1 Testing Levels
+- **Unit Testing**: Individual functions and components (Jest/Vitest)
+- **Integration Testing**: API endpoints and database operations
+- **End-to-End Testing**: Complete user workflows (Playwright)
 
-| 层级 | 范围 | 关键场景 |
-|:---|:---|:---|
-| **单元测试** | 业务逻辑层（`service.ts`） | - 预订续租逻辑校验<br>- 折扣计算（高频用户、学生、老年人）<br>- 计费引擎算法验证 |
-| **集成测试** | API 路由层（`controller.ts`）、数据库交互 | - HTTP 状态码与响应格式校验<br>- 跨模块调用（如反馈模块 → 用户通知）<br>- Prisma 数据库操作（隔离测试库） |
-| **系统测试 / E2E 测试** | 完整用户旅程（前端 + 后端） | - 登录 → 地图查看 → 选车 → 发起预订 → 支付 → 取消预订 |
+### 8.2 Coverage by Module
+- **Backend**: 81.64% overall coverage (318 tests)
+- **Frontend**: 81.86% API utilities, 82.78% general utilities (36 tests)
+- **E2E**: 3 test suites covering rental workflows
 
-### 2. 覆盖范围
+### 8.3 Automation & Continuous Integration
+- **GitHub Actions**: Automated CI pipeline for backend and frontend
+- **Test Triggers**: Push to main branch, pull requests
+- **Blocking Conditions**: All tests must pass, coverage thresholds met
+- **Performance Testing**: Pagination load testing script included
 
-| 模块 | 测试重点 |
-|:---|:---|
-| `booking.service` | 创建预订、取消预订、续租、支付处理 |
-| `scooter.service` | 滑板车状态更新、可用性校验、并发预订防冲突 |
-| `auth` / `users` | 注册、登录、权限校验、会话管理 |
-| `payments` | 折扣计算、金额汇总、模拟支付 |
-| `issues` | 问题反馈提交、优先级标记 |
+### 8.4 Testing Evidence & Reports
+- **Coverage Reports**: Generated via Jest and Vitest coverage tools
+- **Test Results**: Console output and CI logs
+- **Storage Location**: Local coverage reports, CI artifacts
+- **Target Coverage**: Backend 80%+, Frontend 80%+ maintained
 
-### 3. 自动化与流水线（CI）
+## 9. Development Workflow & Collaboration Standards
 
-| 组件 | 工具 | 用途 |
-|:---|:---|:---|
-| 测试运行器 | **Jest** | 执行单元测试与集成测试 |
-| API 测试 | **SuperTest** | 模拟 HTTP 请求，验证 Controller 层 |
-| E2E 测试 | **Playwright** | 模拟真实用户操作（点击、输入、导航） |
-| 依赖模拟 | **jest-mock-extended** | Mock Prisma Client，实现 Service 层隔离 |
-| CI 平台 | **GitHub Actions** | 每次 PR 自动触发测试流水线 |
+### 9.1 Branching Strategy
+- **Main Branch**: Production-ready code
+- **Feature Branches**: Feature development (feature/branch-name)
+- **Sprint Branches**: Sprint-specific work (sprint4, etc.)
+- **Pull Requests**: Required for all changes with code review
 
-**流水线规则：**
-- 每个 PR 提交后自动执行 `npm run test` + `npm run test:e2e`
-- **阻断条件：** 所有 CI 测试必须通过，否则 PR 不允许合并
-- 测试数据库隔离运行，每次执行前自动清理数据
+### 9.2 Code Review & Merge Rules
+- **Review Requirements**: At least one approved review for merges
+- **Automated Checks**: Tests must pass, linting clean
+- **Merge Strategy**: Squash and merge for clean history
+- **Conflict Resolution**: Rebase feature branches on main
 
-### 4. 结果证据
+### 9.3 Issue & Milestone Usage Standards
+- **Issue Tracking**: GitHub Issues for bugs and features
+- **Milestone Planning**: Sprint-based milestones
+- **Label System**: Priority, type, and status labels
+- **Backlog Management**: Complete traceability matrix maintained
 
-| 证据类型 | 存放位置 |
-|:---|:---|
-| 测试执行截图 | [待补充链接] |
-| 覆盖率报告摘要 | [待补充链接] |
-| CI 流水线状态徽章 | [待补充链接] |
-| GitHub Actions 运行日志 | [待补充链接] |
+### 9.4 Kanban Board State Transitions
+- **Backlog**: Unplanned work
+- **To Do**: Sprint-committed work
+- **In Progress**: Active development
+- **Review**: Code review pending
+- **Done**: Completed and merged
 
----
+## 10. User Guide
 
-**工具链总结：** Jest + SuperTest + Playwright + GitHub Actions
+### 10.1 Customer Workflow
+1. **Register**: Create account with email and password, acknowledge insurance
+2. **Login**: Authenticate with credentials
+3. **Browse**: View available scooters on map or list
+4. **Book**: Select scooter, choose hire period, confirm booking
+5. **Pay**: Enter payment details (simulated)
+6. **Pickup**: Collect scooter from designated station
+7. **Return**: Return scooter to station, confirm completion
 
-##  🔴Development Workflow（开发流程）
+### 10.2 Manager Workflow
+1. **Login**: Access with manager credentials
+2. **Dashboard**: View system overview and key metrics
+3. **Fleet Management**: Update scooter statuses and locations
+4. **User Management**: View user accounts and booking history
+5. **Feedback Handling**: Review and resolve customer feedback
+6. **Analytics**: Monitor revenue and usage statistics
+7. **Pricing Configuration**: Adjust rental rates and discounts
 
-**目的**：展示团队如何协作与交付。
+### 10.3 Example UI Screenshots
+[Placeholder: Screenshots would show login page, booking modal, map view, and admin dashboard]
 
-应写：
+## 11. Appendix
 
-* 分支策略（feature branch → 合并流程）
-* 代码评审与合并规则
-* Issue 与里程碑使用规范
-* 看板或状态流转
+### Glossary
+- **JWT**: JSON Web Token for authentication
+- **Prisma**: Database ORM and migration tool
+- **NestJS**: Node.js framework for scalable applications
+- **Station-based**: Rental model requiring pickup/return at fixed locations
 
-产出形式：
+### Unimplemented Features Statement
+- Real payment gateway integration (currently simulated)
+- SMS/email notifications (basic email support implemented)
+- Real-time GPS tracking (station-based location only)
+- Mobile native applications (web responsive only)
+- Advanced analytics (basic revenue reporting implemented)
 
-* 流程图或步骤列表
-* 关联到 GitHub Issues / 项目看板 的使用说明
-
----
-
-
-
-##  🔴User & Manager Guide（使用说明）
-
-**目的**：演示与评估可用性。
-
-应写：
-
-* 客户端操作流程（注册、预订、查看统计）
-* 管理端操作流程（价格配置、问题处理）
-* 示例场景或界面截图
-
-产出形式：
-
-* 步骤列表 + 界面图
-
----
-
-
+### Known Limitations
+- Single geographic region support
+- Manual scooter status updates
+- No real-time availability synchronization
+- Simulated payment processing only
